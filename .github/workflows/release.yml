@@ -1,0 +1,28 @@
+name: Release
+
+# Push a tag like v1.1.0 to build the install zip and attach it to a GitHub release.
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build install zip
+        id: build
+        run: |
+          chmod +x build.sh
+          echo "zip=$(./build.sh)" >> "$GITHUB_OUTPUT"
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.build.outputs.zip }}
+          body_path: CHANGELOG.md

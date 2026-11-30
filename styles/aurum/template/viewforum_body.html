@@ -1,0 +1,303 @@
+<!-- INCLUDE overall_header.html -->
+
+<div class="au-pagehead au-pagehead--accent">
+	<div class="au-pagehead__text">
+		<!-- EVENT viewforum_forum_title_before -->
+		<h1 class="au-pagehead__title forum-title"><!-- EVENT viewforum_forum_name_prepend --><a href="{U_VIEW_FORUM}">{FORUM_NAME}</a><!-- EVENT viewforum_forum_name_append --></h1>
+		<!-- EVENT viewforum_forum_title_after -->
+		<!-- IF FORUM_DESC --><div class="au-pagehead__desc">{FORUM_DESC}</div><!-- ENDIF -->
+		<!-- IF MODERATORS --><p class="au-pagehead__meta"><i class="icon fa-shield fa-fw" aria-hidden="true"></i><strong><!-- IF S_SINGLE_MODERATOR -->{L_MODERATOR}<!-- ELSE -->{L_MODERATORS}<!-- ENDIF -->{L_COLON}</strong> {MODERATORS}</p><!-- ENDIF -->
+	</div>
+	<div class="au-pagehead__actions">
+		<!-- IF not S_IS_BOT and S_DISPLAY_POST_INFO -->
+			<!-- EVENT viewforum_buttons_top_before -->
+			<a href="{U_POST_NEW_TOPIC}" class="button au-btn au-btn--primary" title="<!-- IF S_IS_LOCKED -->{L_FORUM_LOCKED}<!-- ELSE -->{L_POST_TOPIC}<!-- ENDIF -->">
+				<!-- IF S_IS_LOCKED -->
+					<i class="icon fa-lock fa-fw" aria-hidden="true"></i><span>{L_BUTTON_FORUM_LOCKED}</span>
+				<!-- ELSE -->
+					<i class="icon fa-pencil fa-fw" aria-hidden="true"></i><span>{L_BUTTON_NEW_TOPIC}</span>
+				<!-- ENDIF -->
+			</a>
+			<!-- EVENT viewforum_buttons_top_after -->
+		<!-- ENDIF -->
+		<!-- IF not S_IS_BOT and U_WATCH_FORUM_LINK -->
+			<a href="{U_WATCH_FORUM_LINK}" class="button au-btn au-btn--soft" title="{S_WATCH_FORUM_TITLE}" data-ajax="toggle_link" data-toggle-class="icon <!-- IF S_WATCHING_FORUM -->fa-bell<!-- ELSE -->fa-bell-slash<!-- ENDIF --> fa-fw" data-toggle-text="{S_WATCH_FORUM_TOGGLE}" data-toggle-url="{U_WATCH_FORUM_TOGGLE}">
+				<i class="icon <!-- IF S_WATCHING_FORUM -->fa-bell-slash<!-- ELSE -->fa-bell<!-- ENDIF --> fa-fw" aria-hidden="true"></i><span>{S_WATCH_FORUM_TITLE}</span>
+			</a>
+		<!-- ENDIF -->
+	</div>
+</div>
+
+<!-- IF S_FORUM_RULES -->
+	<div class="rules au-message au-message--warning<!-- IF U_FORUM_RULES --> rules-link<!-- ENDIF -->">
+		<div class="inner">
+		<!-- IF U_FORUM_RULES -->
+			<a href="{U_FORUM_RULES}">{L_FORUM_RULES}</a>
+		<!-- ELSE -->
+			<strong>{L_FORUM_RULES}</strong><br />
+			{FORUM_RULES}
+		<!-- ENDIF -->
+		</div>
+	</div>
+<!-- ENDIF -->
+
+<!-- IF S_HAS_SUBFORUM -->
+	<!-- IF not S_IS_BOT and U_MARK_FORUMS -->
+		<div class="action-bar compact au-actionbar au-actionbar--end">
+			<a href="{U_MARK_FORUMS}" class="mark-read au-link-muted" data-ajax="mark_forums_read"><i class="icon fa-check fa-fw" aria-hidden="true"></i>{L_MARK_SUBFORUMS_READ}</a>
+		</div>
+	<!-- ENDIF -->
+	<!-- INCLUDE forumlist_body.html -->
+<!-- ENDIF -->
+
+<!-- IF S_DISPLAY_POST_INFO or .pagination or TOTAL_POSTS or TOTAL_TOPICS -->
+	<div class="action-bar bar-top au-actionbar">
+		<!-- IF S_DISPLAY_SEARCHBOX -->
+			<div class="search-box au-inline-search" role="search" aria-label="{L_SEARCH_FORUM}">
+				<form method="get" id="forum-search" action="{S_SEARCHBOX_ACTION}">
+				<fieldset>
+					<i class="icon fa-search fa-fw au-inline-search__icon" aria-hidden="true"></i>
+					<input class="inputbox search tiny" type="search" name="keywords" id="search_keywords" size="20" placeholder="{L_SEARCH_FORUM}" />
+					<button class="button button-search sr-only" type="submit" title="{L_SEARCH}">{L_SEARCH}</button>
+					<a href="{{ U_SEARCH_FORUM }}" class="button button-search-end au-icon-btn" title="{L_SEARCH_ADV}">
+						<i class="icon fa-sliders fa-fw" aria-hidden="true"></i><span class="sr-only">{L_SEARCH_ADV}</span>
+					</a>
+					{S_SEARCH_LOCAL_HIDDEN_FIELDS}
+				</fieldset>
+				</form>
+			</div>
+		<!-- ENDIF -->
+
+		<div class="pagination">
+			<!-- IF not S_IS_BOT and U_MARK_TOPICS and .topicrow --><a href="{U_MARK_TOPICS}" class="mark" accesskey="m" data-ajax="mark_topics_read">{L_MARK_TOPICS_READ}</a> &bull; <!-- ENDIF -->
+			{TOTAL_TOPICS}
+			<!-- IF .pagination -->
+				<!-- INCLUDE pagination.html -->
+			<!-- ELSE -->
+				&bull; {PAGE_NUMBER}
+			<!-- ENDIF -->
+		</div>
+	</div>
+<!-- ENDIF -->
+
+<!-- IF S_NO_READ_ACCESS -->
+	<div class="panel au-message au-message--info">
+		<div class="inner">
+		<strong>{L_NO_READ_ACCESS}</strong>
+		</div>
+	</div>
+
+	<!-- IF not S_USER_LOGGED_IN and not S_IS_BOT -->
+		<form action="{S_LOGIN_ACTION}" method="post">
+		<div class="panel au-box au-loginbox">
+			<div class="inner">
+			<div class="content">
+				<h3><a href="{U_LOGIN_LOGOUT}">{L_LOGIN_LOGOUT}</a><!-- IF S_REGISTER_ENABLED -->&nbsp; &bull; &nbsp;<a href="{U_REGISTER}">{L_REGISTER}</a><!-- ENDIF --></h3>
+				<fieldset class="fields1">
+				<dl>
+					<dt><label for="username">{L_USERNAME}{L_COLON}</label></dt>
+					<dd><input type="text" name="username" id="username" size="25" value="{USERNAME}" class="inputbox autowidth" autocomplete="username" /></dd>
+				</dl>
+				<dl>
+					<dt><label for="password">{L_PASSWORD}{L_COLON}</label></dt>
+					<dd><input type="password" id="password" name="password" size="25" class="inputbox autowidth" autocomplete="current-password" /></dd>
+					<!-- IF S_AUTOLOGIN_ENABLED --><dd><label for="autologin"><input type="checkbox" name="autologin" id="autologin" /> {L_LOG_ME_IN}</label></dd><!-- ENDIF -->
+					<dd><label for="viewonline"><input type="checkbox" name="viewonline" id="viewonline" /> {L_HIDE_ME}</label></dd>
+				</dl>
+				<dl>
+					<dt>&nbsp;</dt>
+					<dd><input type="submit" name="login" value="{L_LOGIN}" class="button1" /></dd>
+				</dl>
+				{S_LOGIN_REDIRECT}
+				{S_FORM_TOKEN_LOGIN}
+				</fieldset>
+			</div>
+			</div>
+		</div>
+		</form>
+	<!-- ENDIF -->
+<!-- ENDIF -->
+
+<!-- EVENT viewforum_body_topic_row_before -->
+
+<!-- BEGIN topicrow -->
+
+	<!-- IF not topicrow.S_TOPIC_TYPE_SWITCH and not topicrow.S_FIRST_ROW -->
+		</ul>
+		</div>
+	</section>
+	<!-- ENDIF -->
+
+	<!-- IF topicrow.S_FIRST_ROW or not topicrow.S_TOPIC_TYPE_SWITCH -->
+	<section class="au-box au-topics forumbg<!-- IF topicrow.S_TOPIC_TYPE_SWITCH and (topicrow.S_POST_ANNOUNCE or topicrow.S_POST_GLOBAL) --> announcement<!-- ENDIF -->">
+		<div class="au-box__header au-box__header--sub">
+			<h2 class="au-box__title au-box__title--sm"<!-- IF S_DISPLAY_ACTIVE --> id="active_topics"<!-- ENDIF -->>
+				<!-- IF S_DISPLAY_ACTIVE -->{L_ACTIVE_TOPICS}<!-- ELSEIF topicrow.S_TOPIC_TYPE_SWITCH and (topicrow.S_POST_ANNOUNCE or topicrow.S_POST_GLOBAL) --><i class="icon fa-bullhorn fa-fw" aria-hidden="true"></i>{L_ANNOUNCEMENTS}<!-- ELSE -->{L_TOPICS}<!-- ENDIF -->
+			</h2>
+		</div>
+		<div class="inner">
+		<ul class="topiclist topics au-topiclist">
+	<!-- ENDIF -->
+
+		<!-- EVENT viewforum_body_topicrow_row_before -->
+		<li class="row au-topic<!-- IF topicrow.S_ROW_COUNT is even --> bg1<!-- ELSE --> bg2<!-- ENDIF --><!-- IF topicrow.S_POST_GLOBAL --> global-announce<!-- ENDIF --><!-- IF topicrow.S_POST_ANNOUNCE --> announce<!-- ENDIF --><!-- IF topicrow.S_POST_STICKY --> sticky<!-- ENDIF --><!-- IF topicrow.S_TOPIC_REPORTED --> reported<!-- ENDIF --><!-- IF topicrow.S_UNREAD_TOPIC --> is-unread<!-- ENDIF --><!-- IF topicrow.S_TOPIC_LOCKED --> is-locked<!-- ENDIF -->">
+			<!-- EVENT viewforum_body_topic_row_prepend -->
+			<div class="au-topic__avatar {topicrow.TOPIC_IMG_STYLE}" title="{topicrow.TOPIC_FOLDER_IMG_ALT}">
+				{% include 'aurum_letter.html' with { 'au_name': topicrow.TOPIC_AUTHOR, 'au_size': 'sm' } %}
+				<!-- IF topicrow.S_UNREAD_TOPIC and not S_IS_BOT --><span class="au-topic__unreaddot" aria-hidden="true"></span><!-- ENDIF -->
+			</div>
+			<div class="au-topic__main list-inner">
+				<!-- EVENT topiclist_row_prepend -->
+				<h3 class="au-topic__title">
+					<!-- IF topicrow.S_POST_GLOBAL or topicrow.S_POST_ANNOUNCE --><span class="au-flag au-flag--announce" title="{L_ANNOUNCEMENTS}"><i class="icon fa-bullhorn" aria-hidden="true"></i></span><!-- ENDIF -->
+					<!-- IF topicrow.S_POST_STICKY --><span class="au-flag au-flag--sticky" title="{{ lang('POST_STICKY') }}"><i class="icon fa-thumb-tack" aria-hidden="true"></i></span><!-- ENDIF -->
+					<!-- IF topicrow.S_TOPIC_LOCKED --><span class="au-flag au-flag--locked" title="{L_TOPIC_LOCKED_SHORT}"><i class="icon fa-lock" aria-hidden="true"></i></span><!-- ENDIF -->
+					<!-- IF topicrow.S_TOPIC_MOVED --><span class="au-flag" title="{L_TOPIC_MOVED}"><i class="icon fa-share" aria-hidden="true"></i></span><!-- ENDIF -->
+					<!-- IF topicrow.S_HAS_POLL --><span class="au-flag" title="{L_TOPIC_POLL}"><i class="icon fa-bar-chart" aria-hidden="true"></i></span><!-- ENDIF -->
+					<!-- IF topicrow.ATTACH_ICON_IMG --><span class="au-flag" title="{L_TOTAL_ATTACHMENTS}"><i class="icon fa-paperclip" aria-hidden="true"></i></span><!-- ENDIF -->
+					<!-- IF topicrow.S_UNREAD_TOPIC and not S_IS_BOT -->
+						<a class="unread au-flag au-flag--new" href="{topicrow.U_NEWEST_POST}" title="{L_UNREAD_POSTS}"><i class="icon fa-circle" aria-hidden="true"></i><span class="sr-only">{NEW_POST}</span></a>
+					<!-- ENDIF -->
+					<!-- IF topicrow.U_VIEW_TOPIC --><a href="{topicrow.U_VIEW_TOPIC}" class="topictitle">{topicrow.TOPIC_TITLE}</a><!-- ELSE --><span class="topictitle">{topicrow.TOPIC_TITLE}</span><!-- ENDIF -->
+					<!-- IF topicrow.S_TOPIC_UNAPPROVED or topicrow.S_POSTS_UNAPPROVED -->
+						<a href="{topicrow.U_MCP_QUEUE}" class="au-badge au-badge--info" title="<!-- IF topicrow.S_TOPIC_UNAPPROVED -->{L_TOPIC_UNAPPROVED}<!-- ELSE -->{L_POSTS_UNAPPROVED}<!-- ENDIF -->">
+							<i class="icon fa-question fa-fw" aria-hidden="true"></i><span class="sr-only"><!-- IF topicrow.S_TOPIC_UNAPPROVED -->{L_TOPIC_UNAPPROVED}<!-- ELSE -->{L_POSTS_UNAPPROVED}<!-- ENDIF --></span>
+						</a>
+					<!-- ENDIF -->
+					<!-- IF topicrow.S_TOPIC_DELETED -->
+						<a href="{topicrow.U_MCP_QUEUE}" class="au-badge au-badge--success" title="{L_TOPIC_DELETED}">
+							<i class="icon fa-recycle fa-fw" aria-hidden="true"></i><span class="sr-only">{L_TOPIC_DELETED}</span>
+						</a>
+					<!-- ENDIF -->
+					<!-- IF topicrow.S_TOPIC_REPORTED -->
+						<a href="{topicrow.U_MCP_REPORT}" class="au-badge au-badge--danger" title="{L_TOPIC_REPORTED}">
+							<i class="icon fa-exclamation fa-fw" aria-hidden="true"></i><span class="sr-only">{L_TOPIC_REPORTED}</span>
+						</a>
+					<!-- ENDIF -->
+				</h3>
+				<!-- EVENT topiclist_row_topic_title_after -->
+
+				<div class="au-topic__meta topic-poster">
+					{% EVENT topiclist_row_topic_by_author_before %}
+					{L_POST_BY_AUTHOR} <!-- EVENT viewforum_body_topic_author_username_prepend -->{topicrow.TOPIC_AUTHOR_FULL}<!-- EVENT viewforum_body_topic_author_username_append -->, <time datetime="{topicrow.FIRST_POST_TIME_RFC3339}">{topicrow.FIRST_POST_TIME}</time>
+					{% EVENT topiclist_row_topic_by_author_after %}
+					<!-- IF topicrow.S_POST_GLOBAL and FORUM_ID != topicrow.FORUM_ID --> &middot; {L_IN} <a href="{topicrow.U_VIEW_FORUM}">{topicrow.FORUM_NAME}</a><!-- ENDIF -->
+				</div>
+
+				<!-- IF .topicrow.pagination -->
+				<div class="pagination au-minipages">
+					<ul>
+					<!-- BEGIN pagination -->
+						<!-- IF topicrow.pagination.S_IS_PREV -->
+						<!-- ELSEIF topicrow.pagination.S_IS_CURRENT --><li class="active"><span>{topicrow.pagination.PAGE_NUMBER}</span></li>
+						<!-- ELSEIF topicrow.pagination.S_IS_ELLIPSIS --><li class="ellipsis"><span>{L_ELLIPSIS}</span></li>
+						<!-- ELSEIF topicrow.pagination.S_IS_NEXT -->
+						<!-- ELSE --><li><a class="button" href="{topicrow.pagination.PAGE_URL}">{topicrow.pagination.PAGE_NUMBER}</a></li>
+						<!-- ENDIF -->
+					<!-- END pagination -->
+					</ul>
+				</div>
+				<!-- ENDIF -->
+
+				<!-- EVENT topiclist_row_append -->
+			</div>
+			<div class="au-topic__stats">
+				<span class="posts"><strong>{topicrow.REPLIES}</strong> <span class="au-lc">{L_REPLIES}</span></span>
+				<span class="views"><strong>{topicrow.VIEWS}</strong> <span class="au-lc">{L_VIEWS}</span></span>
+			</div>
+			<div class="au-topic__last lastpost">
+				{% include 'aurum_letter.html' with { 'au_name': topicrow.LAST_POST_AUTHOR, 'au_size': 'xs' } %}
+				<div class="au-topic__lastinfo">
+					<span class="au-topic__lastname"><!-- EVENT viewforum_body_last_post_author_username_prepend -->{topicrow.LAST_POST_AUTHOR_FULL}<!-- EVENT viewforum_body_last_post_author_username_append --></span>
+					<!-- IF not S_IS_BOT and topicrow.U_LAST_POST -->
+						<a href="{topicrow.U_LAST_POST}" title="{L_GOTO_LAST_POST}" class="au-topic__lasttime"><time datetime="{topicrow.LAST_POST_TIME_RFC3339}">{topicrow.LAST_POST_TIME}</time></a>
+					<!-- ELSE -->
+						<time class="au-topic__lasttime" datetime="{topicrow.LAST_POST_TIME_RFC3339}">{topicrow.LAST_POST_TIME}</time>
+					<!-- ENDIF -->
+				</div>
+			</div>
+			<!-- EVENT viewforum_body_topic_row_append -->
+		</li>
+		<!-- EVENT viewforum_body_topic_row_after -->
+
+	<!-- IF topicrow.S_LAST_ROW -->
+		</ul>
+		</div>
+	</section>
+	<!-- ENDIF -->
+
+<!-- BEGINELSE -->
+	<!-- IF S_IS_POSTABLE -->
+	<div class="panel au-box au-empty">
+		<div class="inner">
+			<i class="icon fa-comments-o au-empty__icon" aria-hidden="true"></i>
+			<strong>{{ lang(S_SORT_DAYS ? 'NO_TOPICS_TIME_FRAME' : 'NO_TOPICS') }}</strong>
+			<!-- IF not S_IS_BOT and S_DISPLAY_POST_INFO and not S_IS_LOCKED -->
+				<a href="{U_POST_NEW_TOPIC}" class="button au-btn au-btn--primary"><i class="icon fa-pencil fa-fw" aria-hidden="true"></i><span>{L_BUTTON_NEW_TOPIC}</span></a>
+			<!-- ENDIF -->
+		</div>
+	</div>
+	<!-- ELSE IF not S_HAS_SUBFORUM -->
+	<div class="panel au-box au-empty">
+		<div class="inner">
+			<strong>{L_NO_FORUMS_IN_CATEGORY}</strong>
+		</div>
+	</div>
+	<!-- ENDIF -->
+<!-- END topicrow -->
+
+<!-- IF .topicrow and not S_DISPLAY_ACTIVE -->
+	<div class="action-bar bar-bottom au-actionbar">
+		<!-- IF not S_IS_BOT and S_DISPLAY_POST_INFO -->
+			<!-- EVENT viewforum_buttons_bottom_before -->
+			<a href="{U_POST_NEW_TOPIC}" class="button au-btn au-btn--primary" title="<!-- IF S_IS_LOCKED -->{L_FORUM_LOCKED}<!-- ELSE -->{L_POST_TOPIC}<!-- ENDIF -->">
+			<!-- IF S_IS_LOCKED -->
+				<i class="icon fa-lock fa-fw" aria-hidden="true"></i><span>{L_BUTTON_FORUM_LOCKED}</span>
+			<!-- ELSE -->
+				<i class="icon fa-pencil fa-fw" aria-hidden="true"></i><span>{L_BUTTON_NEW_TOPIC}</span>
+			<!-- ENDIF -->
+			</a>
+			<!-- EVENT viewforum_buttons_bottom_after -->
+		<!-- ENDIF -->
+
+		<!-- IF S_SELECT_SORT_DAYS and not S_IS_BOT -->
+			<form method="post" action="{S_FORUM_ACTION}" class="au-sortform">
+			<!-- INCLUDE display_options.html -->
+			</form>
+		<!-- ENDIF -->
+
+		<div class="pagination">
+			<!-- IF not S_IS_BOT and U_MARK_TOPICS and .topicrow --><a href="{U_MARK_TOPICS}" data-ajax="mark_topics_read">{L_MARK_TOPICS_READ}</a> &bull; <!-- ENDIF -->
+			{TOTAL_TOPICS}
+			<!-- IF .pagination -->
+				<!-- INCLUDE pagination.html -->
+			<!-- ELSE -->
+				 &bull; {PAGE_NUMBER}
+			<!-- ENDIF -->
+		</div>
+	</div>
+<!-- ENDIF -->
+
+<!-- INCLUDE jumpbox.html -->
+
+{% EVENT viewforum_body_online_list_before %}
+
+<!-- IF (S_DISPLAY_ONLINE_LIST and U_VIEWONLINE) or (S_IS_POSTABLE and rules|length) -->
+<div class="au-statgrid">
+<!-- IF S_DISPLAY_ONLINE_LIST and U_VIEWONLINE -->
+	<section class="au-widget stat-block online-list">
+		<h3 class="au-widget__header"><i class="icon fa-circle fa-fw au-pulse" aria-hidden="true"></i><a href="{U_VIEWONLINE}">{L_WHO_IS_ONLINE}</a></h3>
+		<div class="au-widget__body"><p>{LOGGED_IN_USER_LIST}</p></div>
+	</section>
+<!-- ENDIF -->
+
+<!-- IF S_IS_POSTABLE and rules|length -->
+	<section class="au-widget stat-block permissions">
+		<h3 class="au-widget__header"><i class="icon fa-key fa-fw" aria-hidden="true"></i><span>{L_FORUM_PERMISSIONS}</span></h3>
+		<div class="au-widget__body"><p><!-- BEGIN rules -->{rules.RULE}<br /><!-- END rules --></p></div>
+	</section>
+<!-- ENDIF -->
+</div>
+<!-- ENDIF -->
+
+<!-- INCLUDE overall_footer.html -->

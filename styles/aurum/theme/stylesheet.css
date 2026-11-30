@@ -1,0 +1,23 @@
+/*  phpBB3 Style Sheet
+    --------------------------------------------------------------
+	Style name:			Aurum
+	Author:				Beyondchat Team
+	Based on style:		prosilver (the default phpBB 3.3.x style)
+    --------------------------------------------------------------
+    prosilver's structural sheets are reused; its colours.css is
+    intentionally replaced by aurum.css, which holds every colour,
+    the layout and all motion for this style.
+*/
+
+@import url("../../prosilver/theme/normalize.css?hash=48eb3f89");
+@import url("../../prosilver/theme/base.css?hash=7c5543be");
+@import url("../../prosilver/theme/utilities.css?hash=d8f72c42");
+@import url("../../prosilver/theme/common.css?hash=843d5d5f");
+@import url("../../prosilver/theme/links.css?hash=18286e16");
+@import url("../../prosilver/theme/content.css?hash=d0e24377");
+@import url("../../prosilver/theme/buttons.css?hash=56f0d25f");
+@import url("../../prosilver/theme/cp.css?hash=50d868ab");
+@import url("../../prosilver/theme/forms.css?hash=9016b55c");
+@import url("../../prosilver/theme/icons.css?hash=64da33ce");
+@import url("../../prosilver/theme/responsive.css?hash=c9d32cba");
+@import url("aurum.css?v=1.2.0");

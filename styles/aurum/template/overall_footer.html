@@ -1,0 +1,168 @@
+		<!-- EVENT overall_footer_content_after -->
+	</div>
+
+<!-- EVENT overall_footer_page_body_after -->
+
+<div id="page-footer" class="page-footer au-footer" role="contentinfo">
+	<div class="au-footer__crumbs">
+		<ul id="nav-footer" class="au-breadcrumbs nav-footer">
+			<li class="breadcrumbs">
+				<!-- IF U_SITE_HOME -->
+					<span class="crumb"><a href="{U_SITE_HOME}" data-navbar-reference="home"><i class="icon fa-home fa-fw" aria-hidden="true"></i><span>{L_SITE_HOME}</span></a></span>
+				<!-- ENDIF -->
+				<!-- EVENT overall_footer_breadcrumb_prepend -->
+				<span class="crumb"><a href="{U_INDEX}" data-navbar-reference="index"><!-- IF not U_SITE_HOME --><i class="icon fa-home fa-fw" aria-hidden="true"></i><!-- ENDIF --><span>{L_INDEX}</span></a></span>
+				{% for navlink in navlinks %}
+					<span class="crumb"><a href="{{ navlink.U_BREADCRUMB|default(navlink.U_VIEW_FORUM) }}"><span>{{ navlink.BREADCRUMB_NAME|default(navlink.FORUM_NAME) }}</span></a></span>
+				{% endfor %}
+				<!-- EVENT overall_footer_breadcrumb_append -->
+			</li>
+		</ul>
+		<ul class="au-footer__quick">
+			<!-- IF S_DISPLAY_SEARCH -->
+			<li><a href="{U_SEARCH_ACTIVE_TOPICS}"><i class="icon fa-file-text fa-fw" aria-hidden="true"></i><span>{L_SEARCH_ACTIVE_TOPICS}</span></a></li>
+			<!-- ENDIF -->
+		</ul>
+	</div>
+
+	<div class="au-footer__bar">
+		<div class="au-footer__inner">
+			<div class="au-footer__top">
+				<div class="au-scheme" role="radiogroup" aria-label="Colour scheme">
+					<button type="button" class="au-scheme__btn" data-au-scheme-set="light" role="radio" aria-checked="false" title="Light">
+						<i class="icon fa-lightbulb-o fa-fw" aria-hidden="true"></i><span class="sr-only">Light</span>
+					</button>
+					<button type="button" class="au-scheme__btn" data-au-scheme-set="dark" role="radio" aria-checked="true" title="Dark">
+						<i class="icon fa-moon-o fa-fw" aria-hidden="true"></i><span class="sr-only">Dark</span>
+					</button>
+					<button type="button" class="au-scheme__btn" data-au-scheme-set="system" role="radio" aria-checked="false" title="System">
+						<i class="icon fa-adjust fa-fw" aria-hidden="true"></i><span class="sr-only">System</span>
+					</button>
+				</div>
+				<ul class="au-footer__meta">
+					<!-- EVENT overall_footer_timezone_before -->
+					<li class="au-footer__tz"><i class="icon fa-clock-o fa-fw" aria-hidden="true"></i>{S_TIMEZONE}</li>
+					<!-- EVENT overall_footer_timezone_after -->
+				</ul>
+			</div>
+
+			<div class="au-footer__bottom">
+				<ul class="au-footer__links">
+					<!-- EVENT overall_footer_teamlink_before -->
+					<!-- IF U_TEAM --><li><a href="{U_TEAM}">{L_THE_TEAM}</a></li><!-- ENDIF -->
+					<!-- EVENT overall_footer_teamlink_after -->
+					<!-- IF U_CONTACT_US --><li><a href="{U_CONTACT_US}">{L_CONTACT_US}</a></li><!-- ENDIF -->
+					<li><a href="{{ U_PRIVACY }}" title="{{ lang('PRIVACY_LINK') }}">{{ lang('PRIVACY_LINK') }}</a></li>
+					<li><a href="{{ U_TERMS_USE }}" title="{{ lang('TERMS_LINK') }}">{{ lang('TERMS_LINK') }}</a></li>
+					<!-- IF U_DELETE_COOKIES --><li><a href="{U_DELETE_COOKIES}" data-ajax="true" data-refresh="true">{L_DELETE_COOKIES}</a></li><!-- ENDIF -->
+					<!-- IF U_ACP --><li><a class="text-strong" href="{{ U_ACP }}">{{ lang('ACP') }}</a></li><!-- ENDIF -->
+				</ul>
+				<div class="copyright au-footer__credit">
+					<!-- EVENT overall_footer_copyright_prepend -->
+					<p class="footer-row"><span class="footer-copyright">{{ CREDIT_LINE }}</span></p>
+					<!-- IF TRANSLATION_INFO --><p class="footer-row"><span class="footer-copyright">{{ TRANSLATION_INFO }}</span></p><!-- ENDIF -->
+					<p class="footer-row au-footer__style">Style <strong>Aurum</strong> by Beyondchat Team</p>
+					<!-- EVENT overall_footer_copyright_append -->
+					<!-- IF DEBUG_OUTPUT --><p class="footer-row"><span class="footer-info">{{ DEBUG_OUTPUT }}</span></p><!-- ENDIF -->
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div id="darkenwrapper" class="darkenwrapper" data-ajax-error-title="{L_AJAX_ERROR_TITLE}" data-ajax-error-text="{L_AJAX_ERROR_TEXT}" data-ajax-error-text-abort="{L_AJAX_ERROR_TEXT_ABORT}" data-ajax-error-text-timeout="{L_AJAX_ERROR_TEXT_TIMEOUT}" data-ajax-error-text-parsererror="{L_AJAX_ERROR_TEXT_PARSERERROR}">
+		<div id="darken" class="darken">&nbsp;</div>
+	</div>
+
+	<div id="phpbb_alert" class="phpbb_alert" data-l-err="{L_ERROR}" data-l-timeout-processing-req="{L_TIMEOUT_PROCESSING_REQ}">
+		<a href="#" class="alert_close">
+			<i class="icon fa-times fa-fw" aria-hidden="true"></i>
+		</a>
+		<h3 class="alert_title">&nbsp;</h3><p class="alert_text"></p>
+	</div>
+	<div id="phpbb_confirm" class="phpbb_alert">
+		<a href="#" class="alert_close">
+			<i class="icon fa-times fa-fw" aria-hidden="true"></i>
+		</a>
+		<div class="alert_text"></div>
+	</div>
+</div>
+
+</div>
+
+<!-- Mobile bottom bar -->
+<nav class="au-mobilebar" aria-label="{L_QUICK_LINKS} ({L_SEARCH}, {L_PROFILE})">
+	<!-- IF S_USER_LOGGED_IN -->
+		<a href="{U_PROFILE}" class="au-mobilebar__item">
+			<!-- IF CURRENT_USER_AVATAR --><span class="au-avatar au-avatar--xs">{CURRENT_USER_AVATAR}</span><!-- ELSE --><i class="icon fa-user-circle" aria-hidden="true"></i><!-- ENDIF -->
+			<span class="au-mobilebar__name">{CURRENT_USERNAME_SIMPLE}</span>
+		</a>
+	<!-- ELSEIF not S_IS_BOT -->
+		<a href="{U_LOGIN_LOGOUT}" class="au-mobilebar__item">
+			<i class="icon fa-user-circle" aria-hidden="true"></i><span>{{ lang('LOGIN') }}</span>
+		</a>
+	<!-- ENDIF -->
+	<!-- IF S_DISPLAY_SEARCH -->
+		<a href="{U_SEARCH}" class="au-mobilebar__item">
+			<i class="icon fa-search" aria-hidden="true"></i><span>{L_SEARCH}</span>
+		</a>
+	<!-- ENDIF -->
+	<button type="button" class="au-mobilebar__item" data-au-open-drawer aria-controls="au-nav" aria-expanded="false">
+		<i class="icon fa-bars" aria-hidden="true"></i><span>{L_QUICK_LINKS}</span>
+	</button>
+</nav>
+<div class="au-drawer-backdrop" data-au-close-drawer></div>
+
+<a href="#top" class="au-totop" aria-label="{L_BACK_TO_TOP}" title="{L_BACK_TO_TOP}">
+	<i class="icon fa-arrow-up" aria-hidden="true"></i>
+</a>
+
+<div>
+	<a id="bottom" class="anchor" accesskey="z"></a>
+	{% if not S_IS_BOT %}{{ RUN_CRON_TASK }}{% endif %}
+</div>
+
+<script src="{T_JQUERY_LINK}"></script>
+<!-- IF S_ALLOW_CDN --><script>window.jQuery || document.write('\x3Cscript src="{T_ASSETS_PATH}/javascript/jquery-3.7.1.min.js?assets_version={T_ASSETS_VERSION}">\x3C/script>');</script><!-- ENDIF -->
+<script src="{T_ASSETS_PATH}/javascript/core.js?assets_version={T_ASSETS_VERSION}"></script>
+<!-- INCLUDEJS forum_fn.js -->
+<!-- INCLUDEJS ajax.js -->
+<!-- INCLUDEJS aurum.js -->
+
+<!-- IF S_COOKIE_NOTICE -->
+	<script src="{T_ASSETS_PATH}/cookieconsent/cookieconsent.min.js?assets_version={T_ASSETS_VERSION}"></script>
+	<script>
+		if (typeof window.cookieconsent === "object") {
+			window.addEventListener("load", function(){
+				window.cookieconsent.initialise({
+					"palette": {
+						"popup": {
+							"background": "#1d1f24",
+							"text": "#bfc2c9"
+						},
+						"button": {
+							"background": "#c8802d",
+							"text": "#ffffff"
+						}
+					},
+					"theme": "classic",
+					"content": {
+						"message": "{LA_COOKIE_CONSENT_MSG}",
+						"dismiss": "{LA_COOKIE_CONSENT_OK}",
+						"link": "{LA_COOKIE_CONSENT_INFO}",
+						"href": "{UA_PRIVACY}"
+					}
+				});
+			});
+		}
+	</script>
+<!-- ENDIF -->
+
+<!-- EVENT overall_footer_after -->
+
+<!-- IF S_PLUPLOAD --><!-- INCLUDE plupload.html --><!-- ENDIF -->
+{$SCRIPTS}
+
+<!-- EVENT overall_footer_body_after -->
+
+</body>
+</html>

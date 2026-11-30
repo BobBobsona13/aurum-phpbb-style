@@ -1,0 +1,123 @@
+<!-- BEGIN forumrow -->
+	<!-- IF (forumrow.S_IS_CAT and not forumrow.S_FIRST_ROW) or forumrow.S_NO_CAT  -->
+			</div>
+		</div>
+	</section>
+	<!-- ENDIF -->
+
+	<!-- EVENT forumlist_body_category_header_before -->
+	<!-- IF forumrow.S_IS_CAT or forumrow.S_FIRST_ROW  or forumrow.S_NO_CAT  -->
+	<section class="au-box au-category forabg" data-au-cat="{forumrow.FORUM_ID}">
+		<div class="au-box__header au-glowbar">
+			<!-- EVENT forumlist_body_category_header_row_prepend -->
+			<h2 class="au-box__title"><!-- IF forumrow.S_IS_CAT --><a href="{forumrow.U_VIEWFORUM}">{forumrow.FORUM_NAME}</a><!-- ELSE -->{L_FORUMS}<!-- ENDIF --></h2>
+			<button type="button" class="au-icon-btn au-category__toggle" data-au-collapse aria-expanded="true" title="Collapse">
+				<i class="icon fa-chevron-up fa-fw" aria-hidden="true"></i><span class="sr-only">Collapse</span>
+			</button>
+			<!-- EVENT forumlist_body_category_header_row_append -->
+		</div>
+		<div class="au-category__body">
+			<div class="au-forumlist">
+	<!-- ENDIF -->
+	<!-- EVENT forumlist_body_category_header_after -->
+
+	<!-- IF not forumrow.S_IS_CAT -->
+		<!-- EVENT forumlist_body_forum_row_before -->
+		<article class="au-forum row<!-- IF forumrow.S_UNREAD_FORUM --> is-unread<!-- ENDIF --><!-- IF forumrow.S_IS_LINK --> is-link<!-- ENDIF --><!-- IF forumrow.S_LOCKED_FORUM --> is-locked<!-- ENDIF --><!-- IF forumrow.FORUM_IMAGE --> has-image<!-- ENDIF -->" data-forum-id="{forumrow.FORUM_ID}" title="{% if forumrow.S_IS_LINK %}{{ lang('FORUM_LINK') }}{% else %}{{ forumrow.FORUM_FOLDER_IMG_ALT }}{% endif %}">
+			<!-- EVENT forumlist_body_forum_row_prepend -->
+			<div class="au-forum__icon-cell">
+				<!-- IF forumrow.FORUM_IMAGE -->
+					<!-- EVENT forumlist_body_forum_image_before -->
+					<a href="{forumrow.U_VIEWFORUM}" class="au-forum__thumb forum-image" tabindex="-1" aria-hidden="true"><!-- EVENT forumlist_body_forum_image_prepend -->{forumrow.FORUM_IMAGE}<!-- EVENT forumlist_body_forum_image_append --></a>
+					<!-- EVENT forumlist_body_forum_image_after -->
+				<!-- ELSE -->
+					<a href="{forumrow.U_VIEWFORUM}" class="au-forum__icon" tabindex="-1" aria-hidden="true">
+						<!-- IF forumrow.S_IS_LINK --><i class="icon fa-link" aria-hidden="true"></i>
+						<!-- ELSEIF forumrow.S_LOCKED_FORUM --><i class="icon fa-lock" aria-hidden="true"></i>
+						<!-- ELSEIF forumrow.S_SUBFORUMS --><i class="icon fa-folder" aria-hidden="true"></i>
+						<!-- ELSE --><i class="icon fa-comments" aria-hidden="true"></i><!-- ENDIF -->
+					</a>
+				<!-- ENDIF -->
+			</div>
+
+			<div class="au-forum__body">
+				<h3 class="au-forum__title">
+					<a href="{forumrow.U_VIEWFORUM}" class="forumtitle">{forumrow.FORUM_NAME}</a>
+					<!-- IF forumrow.S_IS_LINK --><i class="icon fa-external-link fa-fw au-muted" aria-hidden="true"></i><!-- ENDIF -->
+					<!-- IF forumrow.S_UNREAD_FORUM --><span class="au-dot" title="{L_UNREAD_POSTS}"></span><!-- ENDIF -->
+					<!-- IF forumrow.U_UNAPPROVED_TOPICS -->
+						<a href="{forumrow.U_UNAPPROVED_TOPICS}" class="au-badge au-badge--info" title="{L_TOPICS_UNAPPROVED}"><i class="icon fa-question fa-fw" aria-hidden="true"></i><span class="sr-only">{L_TOPICS_UNAPPROVED}</span></a>
+					<!-- ELSEIF forumrow.U_UNAPPROVED_POSTS -->
+						<a href="{forumrow.U_UNAPPROVED_POSTS}" class="au-badge au-badge--info" title="{L_POSTS_UNAPPROVED_FORUM}"><i class="icon fa-question fa-fw" aria-hidden="true"></i><span class="sr-only">{L_POSTS_UNAPPROVED_FORUM}</span></a>
+					<!-- ENDIF -->
+				</h3>
+				<!-- IF forumrow.FORUM_DESC --><div class="au-forum__desc">{forumrow.FORUM_DESC}</div><!-- ENDIF -->
+				<!-- IF forumrow.MODERATORS -->
+					<div class="au-forum__mods"><i class="icon fa-shield fa-fw" aria-hidden="true"></i><strong>{forumrow.L_MODERATOR_STR}{L_COLON}</strong> {forumrow.MODERATORS}</div>
+				<!-- ENDIF -->
+				<!-- IF .forumrow.subforum and forumrow.S_LIST_SUBFORUMS -->
+					<!-- EVENT forumlist_body_subforums_before -->
+					<div class="au-subforums"><span class="sr-only">{forumrow.L_SUBFORUM_STR}{L_COLON}</span>
+					<!-- BEGIN subforum -->
+						<!-- EVENT forumlist_body_subforum_link_prepend --><a href="{forumrow.subforum.U_SUBFORUM}" class="au-chip subforum<!-- IF forumrow.subforum.S_UNREAD --> unread<!-- ELSE --> read<!-- ENDIF -->" title="{% if forumrow.subforum.IS_LINK %}{{ lang('FORUM_LINK') }}{% elseif forumrow.subforum.S_UNREAD %}{{ lang('UNREAD_POSTS') }}{% else %}{{ lang('NO_UNREAD_POSTS') }}{% endif %}"><i class="icon <!-- IF forumrow.subforum.IS_LINK -->fa-external-link<!-- ELSE -->fa-level-up<!-- ENDIF --> fa-fw" aria-hidden="true"></i>{forumrow.subforum.SUBFORUM_NAME}</a><!-- EVENT forumlist_body_subforum_link_append -->
+					<!-- END subforum -->
+					</div>
+					<!-- EVENT forumlist_body_subforums_after -->
+				<!-- ENDIF -->
+			</div>
+
+			<div class="au-forum__stats">
+				<!-- IF forumrow.CLICKS -->
+					<span class="redirect"><strong>{forumrow.CLICKS}</strong> <span class="au-lc">{L_REDIRECTS}</span></span>
+				<!-- ELSEIF not forumrow.S_IS_LINK -->
+					<span class="topics"><strong>{forumrow.TOPICS}</strong> <span class="au-lc">{L_TOPICS}</span></span>
+					<span class="posts"><strong>{forumrow.POSTS}</strong> <span class="au-lc">{L_POSTS}</span></span>
+				<!-- ENDIF -->
+			</div>
+
+			<div class="au-forum__last lastpost">
+				<!-- IF forumrow.S_IS_LINK -->
+					<span class="au-muted">{{ lang('FORUM_LINK') }}</span>
+				<!-- ELSEIF forumrow.LAST_POST_TIME_RFC3339 -->
+					{% include 'aurum_letter.html' with { 'au_name': forumrow.LAST_POSTER, 'au_size': 'sm' } %}
+					<div class="au-forum__lastinfo">
+						<!-- IF forumrow.S_DISPLAY_SUBJECT -->
+							<!-- EVENT forumlist_body_last_post_title_prepend -->
+							<a href="{forumrow.U_LAST_POST}" title="{forumrow.LAST_POST_SUBJECT}" class="lastsubject">{forumrow.LAST_POST_SUBJECT_TRUNCATED}</a>
+						<!-- ENDIF -->
+						<span class="au-forum__lastmeta">
+							<!-- EVENT forumlist_body_last_poster_username_prepend -->{forumrow.LAST_POSTER_FULL}<!-- EVENT forumlist_body_last_poster_username_append -->
+							&middot;
+							<a href="{forumrow.U_LAST_POST}" title="{L_VIEW_LATEST_POST}"><time datetime="{forumrow.LAST_POST_TIME_RFC3339}">{forumrow.LAST_POST_TIME}</time></a>
+						</span>
+					</div>
+				<!-- ELSE -->
+					<span class="au-muted">
+					{% if forumrow.U_UNAPPROVED_TOPICS %}
+						{{ lang('TOPIC_UNAPPROVED_FORUM', forumrow.TOPICS) }}
+					{% else %}
+						{{ lang('NO_POSTS') }}
+					{% endif %}
+					</span>
+				<!-- ENDIF -->
+			</div>
+			<!-- EVENT forumlist_body_forum_row_append -->
+		</article>
+		<!-- EVENT forumlist_body_forum_row_after -->
+	<!-- ENDIF -->
+
+	<!-- IF forumrow.S_LAST_ROW -->
+			</div>
+		</div>
+	</section>
+	<!-- EVENT forumlist_body_last_row_after -->
+	<!-- ENDIF -->
+
+<!-- BEGINELSE -->
+	<div class="panel au-box au-empty">
+		<div class="inner">
+			<i class="icon fa-folder-open-o au-empty__icon" aria-hidden="true"></i>
+			<strong>{L_NO_FORUMS}</strong>
+		</div>
+	</div>
+<!-- END forumrow -->

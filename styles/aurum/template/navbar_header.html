@@ -1,0 +1,121 @@
+{% set au_forum_pages = ['index', 'viewforum', 'viewtopic', 'posting'] %}
+<nav class="au-nav" id="au-nav" role="navigation" aria-label="{L_QUICK_LINKS}">
+	<div class="au-nav__drawer-head">
+		<span class="au-nav__drawer-title">{SITENAME}</span>
+		<button type="button" class="au-icon-btn au-nav__close" data-au-close-drawer aria-label="{L_CLOSE_WINDOW}">
+			<i class="icon fa-times fa-fw" aria-hidden="true"></i>
+		</button>
+	</div>
+	<ul id="nav-main" class="au-nav__list nav-main">
+		<li class="au-nav__item{% if SCRIPT_NAME in au_forum_pages %} is-active{% endif %}">
+			<a href="{U_INDEX}"{% if SCRIPT_NAME in au_forum_pages %} aria-current="page"{% endif %}>
+				<i class="icon fa-comment fa-fw" aria-hidden="true"></i><span>{L_FORUMS}</span>
+			</a>
+		</li>
+
+		<!-- EVENT overall_header_navigation_prepend -->
+
+		<!-- IF not S_IS_BOT and S_DISPLAY_MEMBERLIST -->
+		<li class="au-nav__item<!-- IF SCRIPT_NAME == 'memberlist' --> is-active<!-- ENDIF -->">
+			<a href="{U_MEMBERLIST}">
+				<i class="icon fa-users fa-fw" aria-hidden="true"></i><span>{L_MEMBERLIST}</span>
+			</a>
+		</li>
+		<!-- ENDIF -->
+
+		<!-- IF not S_IS_BOT and U_TEAM -->
+		<li class="au-nav__item">
+			<a href="{U_TEAM}">
+				<i class="icon fa-shield fa-fw" aria-hidden="true"></i><span>{L_THE_TEAM}</span>
+			</a>
+		</li>
+		<!-- ENDIF -->
+
+		<li class="au-nav__item">
+			<a href="{U_FAQ}" rel="help" title="{L_FAQ_EXPLAIN}">
+				<i class="icon fa-question-circle fa-fw" aria-hidden="true"></i><span>{L_FAQ}</span>
+			</a>
+		</li>
+
+		<!-- EVENT overall_header_navigation_append -->
+
+		<!-- IF S_DISPLAY_QUICK_LINKS or S_DISPLAY_SEARCH -->
+		<li id="quick-links" class="au-nav__item quick-links dropdown-container<!-- IF SCRIPT_NAME == 'search' --> is-active<!-- ENDIF -->" data-skip-responsive="true">
+			<a href="{U_SEARCH}" class="dropdown-trigger" aria-haspopup="true">
+				<i class="icon fa-bolt fa-fw" aria-hidden="true"></i><span>{L_QUICK_LINKS}</span><i class="icon fa-angle-down au-caret" aria-hidden="true"></i>
+			</a>
+			<div class="dropdown">
+				<div class="pointer"><div class="pointer-inner"></div></div>
+				<ul class="dropdown-contents">
+					<!-- EVENT navbar_header_quick_links_before -->
+
+					<!-- IF S_DISPLAY_SEARCH -->
+						<!-- IF S_USER_LOGGED_IN -->
+							<li>
+								<a href="{U_SEARCH_NEW}">
+									<i class="icon fa-file-o fa-fw icon-red" aria-hidden="true"></i><span>{L_SEARCH_NEW}</span>
+								</a>
+							</li>
+						<!-- ENDIF -->
+						<!-- IF S_LOAD_UNREADS -->
+							<li>
+								<a href="{U_SEARCH_UNREAD}">
+									<i class="icon fa-file-o fa-fw icon-red" aria-hidden="true"></i><span>{L_SEARCH_UNREAD}</span>
+								</a>
+							</li>
+						<!-- ENDIF -->
+						<!-- IF S_REGISTERED_USER -->
+							<li>
+								<a href="{U_SEARCH_SELF}">
+									<i class="icon fa-file-o fa-fw icon-gray" aria-hidden="true"></i><span>{L_SEARCH_SELF}</span>
+								</a>
+							</li>
+						<!-- ENDIF -->
+						<li>
+							<a href="{U_SEARCH_UNANSWERED}">
+								<i class="icon fa-file-o fa-fw icon-gray" aria-hidden="true"></i><span>{L_SEARCH_UNANSWERED}</span>
+							</a>
+						</li>
+						<li>
+							<a href="{U_SEARCH_ACTIVE_TOPICS}">
+								<i class="icon fa-file-o fa-fw icon-blue" aria-hidden="true"></i><span>{L_SEARCH_ACTIVE_TOPICS}</span>
+							</a>
+						</li>
+						<li class="separator"></li>
+						<li>
+							<a href="{U_SEARCH}">
+								<i class="icon fa-search fa-fw" aria-hidden="true"></i><span>{L_SEARCH}</span>
+							</a>
+						</li>
+					<!-- ENDIF -->
+
+					<!-- IF U_VIEWONLINE -->
+						<li>
+							<a href="{U_VIEWONLINE}">
+								<i class="icon fa-circle fa-fw icon-green" aria-hidden="true"></i><span>{L_WHO_IS_ONLINE}</span>
+							</a>
+						</li>
+					<!-- ENDIF -->
+
+					<!-- EVENT navbar_header_quick_links_after -->
+				</ul>
+			</div>
+		</li>
+		<!-- ENDIF -->
+
+		<!-- IF U_MCP -->
+		<li class="au-nav__item<!-- IF S_IN_MCP --> is-active<!-- ENDIF -->">
+			<a href="{U_MCP}" title="{L_MCP}">
+				<i class="icon fa-gavel fa-fw" aria-hidden="true"></i><span>{L_MCP_SHORT}</span>
+			</a>
+		</li>
+		<!-- ENDIF -->
+		<!-- IF U_ACP -->
+		<li class="au-nav__item">
+			<a href="{U_ACP}" title="{L_ACP}">
+				<i class="icon fa-cogs fa-fw" aria-hidden="true"></i><span>{L_ACP_SHORT}</span>
+			</a>
+		</li>
+		<!-- ENDIF -->
+	</ul>
+</nav>

@@ -1,0 +1,111 @@
+<!-- INCLUDE overall_header.html -->
+
+<div class="au-layout au-layout--sidebar">
+	<div class="au-layout__main">
+		<div class="au-pagehead au-pagehead--plain">
+			<div class="au-pagehead__text">
+				<h1 class="au-pagehead__title">{L_FORUMS}</h1>
+				<p class="au-pagehead__sub time"><!-- IF S_USER_LOGGED_IN -->{LAST_VISIT_DATE}<!-- ELSE -->{CURRENT_TIME}<!-- ENDIF --></p>
+			</div>
+			<div class="au-pagehead__actions">
+				<!-- EVENT index_body_markforums_before -->
+				<!-- IF U_MARK_FORUMS -->
+					<a href="{U_MARK_FORUMS}" class="button au-btn au-btn--soft mark-read" accesskey="m" data-ajax="mark_forums_read">
+						<i class="icon fa-check fa-fw" aria-hidden="true"></i><span>{L_MARK_FORUMS_READ}</span>
+					</a>
+				<!-- ENDIF -->
+				<!-- EVENT index_body_markforums_after -->
+			</div>
+		</div>
+
+		<!-- INCLUDE forumlist_body.html -->
+
+		<!-- EVENT index_body_forumlist_body_after -->
+	</div>
+
+	<aside class="au-layout__side au-sidebar" aria-label="{L_STATISTICS}">
+		<!-- IF not S_USER_LOGGED_IN and not S_IS_BOT -->
+		<section class="au-widget au-widget--login">
+			<h3 class="au-widget__header"><i class="icon fa-user-circle fa-fw" aria-hidden="true"></i><span>{L_LOGIN}</span></h3>
+			<form method="post" action="{S_LOGIN_ACTION}" class="au-widget__body headerspace">
+				<fieldset class="quick-login au-quicklogin">
+					<label for="username" class="au-field">
+						<span class="au-field__label">{L_USERNAME}</span>
+						<input type="text" name="username" id="username" size="10" class="inputbox" title="{L_USERNAME}" autocomplete="username" />
+					</label>
+					<label for="password" class="au-field">
+						<span class="au-field__label">{L_PASSWORD}</span>
+						<input type="password" name="password" id="password" size="10" class="inputbox" title="{L_PASSWORD}" autocomplete="current-password" />
+					</label>
+					<div class="au-quicklogin__row">
+						<!-- IF S_AUTOLOGIN_ENABLED -->
+							<label for="autologin" class="au-check"><input type="checkbox" name="autologin" id="autologin" /> <span>{L_LOG_ME_IN}</span></label>
+						<!-- ENDIF -->
+						<!-- IF U_SEND_PASSWORD --><a href="{U_SEND_PASSWORD}" class="au-quicklogin__forgot">{L_FORGOT_PASS}</a><!-- ENDIF -->
+					</div>
+					<button type="submit" name="login" value="{L_LOGIN}" class="button1 au-btn au-btn--primary au-btn--block">{L_LOGIN}</button>
+					<!-- IF S_REGISTER_ENABLED -->
+						<a href="{U_REGISTER}" class="button au-btn au-btn--soft au-btn--block">{L_REGISTER}</a>
+					<!-- ENDIF -->
+					{S_LOGIN_REDIRECT}
+					{S_FORM_TOKEN_LOGIN}
+				</fieldset>
+			</form>
+		</section>
+		<!-- ENDIF -->
+
+		<!-- EVENT index_body_stat_blocks_before -->
+
+		<!-- IF NEWEST_USER -->
+		<section class="au-widget stat-block statistics">
+			<h3 class="au-widget__header"><i class="icon fa-bar-chart fa-fw" aria-hidden="true"></i><span>{L_STATISTICS}</span></h3>
+			<div class="au-widget__body">
+				<!-- EVENT index_body_block_stats_prepend -->
+				<ul class="au-statlist">
+					<li><i class="icon fa-comments fa-fw" aria-hidden="true"></i><span>{TOTAL_POSTS}</span></li>
+					<li><i class="icon fa-file-text-o fa-fw" aria-hidden="true"></i><span>{TOTAL_TOPICS}</span></li>
+					<li><i class="icon fa-users fa-fw" aria-hidden="true"></i><span>{TOTAL_USERS}</span></li>
+					<li><i class="icon fa-user-plus fa-fw" aria-hidden="true"></i><span>{NEWEST_USER}</span></li>
+				</ul>
+				<!-- EVENT index_body_block_stats_append -->
+			</div>
+		</section>
+		<!-- ENDIF -->
+
+		<!-- IF S_DISPLAY_ONLINE_LIST -->
+		<section class="au-widget stat-block online-list">
+			<h3 class="au-widget__header"><i class="icon fa-circle fa-fw au-pulse" aria-hidden="true"></i><!-- IF U_VIEWONLINE --><a href="{U_VIEWONLINE}">{L_WHO_IS_ONLINE}</a><!-- ELSE --><span>{L_WHO_IS_ONLINE}</span><!-- ENDIF --></h3>
+			<div class="au-widget__body">
+				<p>
+					<!-- EVENT index_body_block_online_prepend -->
+					{TOTAL_USERS_ONLINE} <span class="au-muted">({L_ONLINE_EXPLAIN})</span><br /><span class="au-muted">{RECORD_USERS}</span>
+					<!-- IF U_VIEWONLINE -->
+						<span class="au-online-users">{LOGGED_IN_USER_LIST}</span>
+						<!-- IF LEGEND --><span class="au-legend"><em>{L_LEGEND}{L_COLON} {LEGEND}</em></span><!-- ENDIF -->
+					<!-- ENDIF -->
+					<!-- EVENT index_body_block_online_append -->
+				</p>
+			</div>
+		</section>
+		<!-- ENDIF -->
+
+		<!-- EVENT index_body_birthday_block_before -->
+
+		<!-- IF S_DISPLAY_BIRTHDAY_LIST -->
+		<section class="au-widget stat-block birthday-list">
+			<h3 class="au-widget__header"><i class="icon fa-birthday-cake fa-fw" aria-hidden="true"></i><span>{L_BIRTHDAYS}</span></h3>
+			<div class="au-widget__body">
+				<p>
+					<!-- EVENT index_body_block_birthday_prepend -->
+					<!-- IF .birthdays -->{L_CONGRATULATIONS}{L_COLON} <strong><!-- BEGIN birthdays -->{birthdays.USERNAME}<!-- IF birthdays.AGE !== '' --> ({birthdays.AGE})<!-- ENDIF --><!-- IF not birthdays.S_LAST_ROW -->, <!-- ENDIF --><!-- END birthdays --></strong><!-- ELSE -->{L_NO_BIRTHDAYS}<!-- ENDIF -->
+					<!-- EVENT index_body_block_birthday_append -->
+				</p>
+			</div>
+		</section>
+		<!-- ENDIF -->
+
+		<!-- EVENT index_body_stat_blocks_after -->
+	</aside>
+</div>
+
+<!-- INCLUDE overall_footer.html -->

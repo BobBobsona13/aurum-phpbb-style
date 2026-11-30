@@ -1,0 +1,51 @@
+<form method="post" action="{U_QR_ACTION}" id="qr_postform" class="au-qr">
+<!-- EVENT quickreply_editor_panel_before -->
+	<div class="panel au-qr__panel">
+		<div class="inner">
+			<div class="au-qr__avatar" aria-hidden="true">
+				<!-- IF CURRENT_USER_AVATAR -->
+					<span class="au-avatar au-avatar--md">{CURRENT_USER_AVATAR}</span>
+				<!-- ELSE -->
+					{% include 'aurum_letter.html' with { 'au_name': CURRENT_USERNAME_SIMPLE|striptags, 'au_size': 'md' } %}
+				<!-- ENDIF -->
+			</div>
+
+			<div class="au-qr__composer" data-au-composer>
+				<h2 class="quickreply-title sr-only">{L_QUICKREPLY}</h2>
+				<fieldset class="fields1">
+					<!-- EVENT quickreply_editor_subject_before -->
+					<div class="au-qr__subject">
+						<label for="subject" class="sr-only">{L_SUBJECT}</label>
+						<input type="text" name="subject" id="subject" size="45" maxlength="124" value="{SUBJECT}" class="inputbox" placeholder="{L_SUBJECT}" />
+					</div>
+					<!-- EVENT quickreply_editor_message_before -->
+					<div id="message-box" class="message-box au-qr__box">
+						<div class="au-qr__toolbar" role="toolbar" aria-label="BBCode">
+							<button type="button" class="au-qr__tool" data-au-bbcode="b" title="Bold"><i class="icon fa-bold fa-fw" aria-hidden="true"></i></button>
+							<button type="button" class="au-qr__tool" data-au-bbcode="i" title="Italic"><i class="icon fa-italic fa-fw" aria-hidden="true"></i></button>
+							<button type="button" class="au-qr__tool" data-au-bbcode="u" title="Underline"><i class="icon fa-underline fa-fw" aria-hidden="true"></i></button>
+							<span class="au-qr__sep" aria-hidden="true"></span>
+							<button type="button" class="au-qr__tool" data-au-bbcode="quote" title="Quote"><i class="icon fa-quote-left fa-fw" aria-hidden="true"></i></button>
+							<button type="button" class="au-qr__tool" data-au-bbcode="code" title="Code"><i class="icon fa-code fa-fw" aria-hidden="true"></i></button>
+							<button type="button" class="au-qr__tool" data-au-bbcode="list" title="List"><i class="icon fa-list-ul fa-fw" aria-hidden="true"></i></button>
+							<span class="au-qr__sep" aria-hidden="true"></span>
+							<button type="button" class="au-qr__tool" data-au-bbcode="url" title="Link"><i class="icon fa-link fa-fw" aria-hidden="true"></i></button>
+							<button type="button" class="au-qr__tool" data-au-bbcode="img" title="Image"><i class="icon fa-image fa-fw" aria-hidden="true"></i></button>
+						</div>
+						<label for="message" class="sr-only">{L_QUICKREPLY}</label>
+						<textarea name="message" id="message" rows="7" cols="76" class="inputbox au-qr__textarea" placeholder="{L_POST_REPLY}…"></textarea>
+					</div>
+					<!-- EVENT quickreply_editor_message_after -->
+				</fieldset>
+				<fieldset class="submit-buttons au-qr__footer">
+					{S_FORM_TOKEN}
+					{QR_HIDDEN_FIELDS}
+					<span class="au-qr__hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+					<button type="submit" accesskey="f" name="preview" value="{L_FULL_EDITOR}" class="button2 au-btn au-btn--soft" id="qr_full_editor"><i class="icon fa-expand fa-fw" aria-hidden="true"></i><span>{L_FULL_EDITOR}</span></button>
+					<button type="submit" accesskey="s" name="post" value="{L_SUBMIT}" class="button1 au-btn au-btn--primary au-qr__send"><span class="au-qr__sendlabel">{L_SUBMIT}</span><i class="icon fa-paper-plane fa-fw" aria-hidden="true"></i><span class="au-dots" aria-hidden="true"><i></i><i></i><i></i></span></button>
+				</fieldset>
+			</div>
+		</div>
+	</div>
+<!-- EVENT quickreply_editor_panel_after -->
+</form>

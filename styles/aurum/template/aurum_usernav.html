@@ -1,0 +1,90 @@
+<div class="au-usernav" id="au-usernav">
+<!-- IF S_REGISTERED_USER -->
+	<ul class="au-usernav__list">
+		<!-- EVENT navbar_header_user_profile_prepend -->
+		<li id="username_logged_in" class="au-usernav__item au-usernav__profile" data-skip-responsive="true">
+			<!-- EVENT navbar_header_username_prepend -->
+			<div class="header-profile dropdown-container">
+				<a href="{U_PROFILE}" class="header-avatar dropdown-trigger au-usernav__me" aria-haspopup="true">
+					<!-- IF CURRENT_USER_AVATAR -->
+						<span class="au-avatar au-avatar--xs">{CURRENT_USER_AVATAR}</span>
+					<!-- ELSE -->
+						{% include 'aurum_letter.html' with { 'au_name': CURRENT_USERNAME_SIMPLE|striptags, 'au_size': 'xs' } %}
+					<!-- ENDIF -->
+					<span class="au-usernav__name">{CURRENT_USERNAME_SIMPLE}</span>
+					<i class="icon fa-angle-down au-caret" aria-hidden="true"></i>
+				</a>
+				<div class="dropdown">
+					<div class="pointer"><div class="pointer-inner"></div></div>
+					<ul class="dropdown-contents">
+						<!-- IF U_RESTORE_PERMISSIONS -->
+							<li>
+								<a href="{U_RESTORE_PERMISSIONS}">
+									<i class="icon fa-refresh fa-fw" aria-hidden="true"></i><span>{L_RESTORE_PERMISSIONS}</span>
+								</a>
+							</li>
+						<!-- ENDIF -->
+
+						<!-- EVENT navbar_header_profile_list_before -->
+
+						<li>
+							<a href="{U_PROFILE}" title="{L_PROFILE}">
+								<i class="icon fa-sliders fa-fw" aria-hidden="true"></i><span>{L_PROFILE}</span>
+							</a>
+						</li>
+						<!-- IF U_USER_PROFILE -->
+							<li>
+								<a href="{U_USER_PROFILE}" title="{L_READ_PROFILE}">
+									<i class="icon fa-user fa-fw" aria-hidden="true"></i><span>{L_READ_PROFILE}</span>
+								</a>
+							</li>
+						<!-- ENDIF -->
+
+						<!-- EVENT navbar_header_profile_list_after -->
+
+						<li class="separator"></li>
+						<li>
+							<a href="{U_LOGIN_LOGOUT}" title="{L_LOGIN_LOGOUT}" accesskey="x">
+								<i class="icon fa-power-off fa-fw" aria-hidden="true"></i><span>{L_LOGIN_LOGOUT}</span>
+							</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+			<!-- EVENT navbar_header_username_append -->
+		</li>
+		<!-- IF S_NOTIFICATIONS_DISPLAY -->
+			<li class="au-usernav__item dropdown-container dropdown-{S_CONTENT_FLOW_END}" data-skip-responsive="true">
+				<a href="{U_VIEW_ALL_NOTIFICATIONS}" id="notification_list_button" class="dropdown-trigger au-usernav__icon" title="{L_NOTIFICATIONS}">
+					<i class="icon fa-bell fa-fw" aria-hidden="true"></i><span class="au-usernav__label">{L_NOTIFICATIONS} </span><strong class="badge<!-- IF not NOTIFICATIONS_COUNT --> hidden<!-- ENDIF -->">{NOTIFICATIONS_COUNT}</strong>
+				</a>
+				<!-- INCLUDE notification_dropdown.html -->
+			</li>
+		<!-- ENDIF -->
+		<!-- IF S_DISPLAY_PM -->
+			<li class="au-usernav__item" data-skip-responsive="true">
+				<a href="{U_PRIVATEMSGS}" class="au-usernav__icon" title="{L_PRIVATE_MESSAGES}">
+					<i class="icon fa-envelope fa-fw" aria-hidden="true"></i><span class="au-usernav__label">{L_PRIVATE_MESSAGES} </span><strong class="badge<!-- IF not PRIVATE_MESSAGE_COUNT --> hidden<!-- ENDIF -->">{PRIVATE_MESSAGE_COUNT}</strong>
+				</a>
+			</li>
+		<!-- ENDIF -->
+		<!-- EVENT navbar_header_user_profile_append -->
+	</ul>
+<!-- ELSEIF not S_IS_BOT -->
+	<ul class="au-usernav__list">
+		<li class="au-usernav__item">
+			<a href="{U_LOGIN_LOGOUT}" title="{L_LOGIN_LOGOUT}" accesskey="x" class="au-usernav__signin">
+				<i class="icon fa-user-circle fa-fw" aria-hidden="true"></i><span>{{ lang('LOGIN') }}</span>
+			</a>
+		</li>
+		<!-- IF S_REGISTER_ENABLED and not (S_SHOW_COPPA or S_REGISTRATION) -->
+			<li class="au-usernav__item">
+				<a href="{U_REGISTER}" class="au-usernav__register">
+					<i class="icon fa-user-plus fa-fw" aria-hidden="true"></i><span>{L_REGISTER}</span>
+				</a>
+			</li>
+		<!-- ENDIF -->
+		<!-- EVENT navbar_header_logged_out_content -->
+	</ul>
+<!-- ENDIF -->
+</div>
