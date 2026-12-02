@@ -155,7 +155,7 @@
 					<!-- IF topicrow.S_TOPIC_MOVED --><span class="au-flag" title="{L_TOPIC_MOVED}"><i class="icon fa-share" aria-hidden="true"></i></span><!-- ENDIF -->
 					<!-- IF topicrow.S_HAS_POLL --><span class="au-flag" title="{L_TOPIC_POLL}"><i class="icon fa-bar-chart" aria-hidden="true"></i></span><!-- ENDIF -->
 					<!-- IF topicrow.ATTACH_ICON_IMG --><span class="au-flag" title="{L_TOTAL_ATTACHMENTS}"><i class="icon fa-paperclip" aria-hidden="true"></i></span><!-- ENDIF -->
-					<!-- IF topicrow.S_UNREAD_TOPIC and not S_IS_BOT -->
+					<!-- IF topicrow.U_NEWEST_POST and topicrow.S_UNREAD_TOPIC and not S_IS_BOT -->
 						<a class="unread au-flag au-flag--new" href="{topicrow.U_NEWEST_POST}" title="{L_UNREAD_POSTS}"><i class="icon fa-circle" aria-hidden="true"></i><span class="sr-only">{NEW_POST}</span></a>
 					<!-- ENDIF -->
 					<!-- IF topicrow.U_VIEW_TOPIC --><a href="{topicrow.U_VIEW_TOPIC}" class="topictitle">{topicrow.TOPIC_TITLE}</a><!-- ELSE --><span class="topictitle">{topicrow.TOPIC_TITLE}</span><!-- ENDIF -->

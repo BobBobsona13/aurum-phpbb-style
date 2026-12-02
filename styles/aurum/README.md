@@ -3,8 +3,8 @@
 By **Beyondchat Team**.
 
 Dark, card-based style with a glowing gold accent bar, light/dark/system colour
-schemes, and Font Awesome 6 icons. It is a child of **prosilver**, so every page
-Aurum does not redesign still works and picks up Aurum's colours.
+schemes, and Font Awesome 6 icons. Aurum is a **standalone style**: it has no
+parent and does not need prosilver or any other style to be installed.
 
 ## Install
 
@@ -14,8 +14,16 @@ Aurum does not redesign still works and picks up Aurum's colours.
    and tick "Override user style" if you want everyone on it.
 4. ACP → General → Purge the cache.
 
-Requires phpBB 3.3.x with prosilver installed (it always is by default). No external
+Built for phpBB 3.3.19 (works on any 3.3.x). No other style is required. No external
 services or API keys are needed. Everything is served from your own site.
+
+Upgrading from 1.2.x (which inherited from prosilver): upload this folder over the old
+one, set Aurum's Parent style to none under ACP → Customise → Styles → Details, then
+purge the cache.
+
+Extensions: phpBB loads extension templates from `styles/aurum/` and `styles/all/`
+inside each extension. If an extension only ships `styles/prosilver/`, copy that folder
+to `styles/aurum/` inside the extension and purge the cache.
 
 ## What's redesigned
 
@@ -69,4 +77,4 @@ copy that folder to `theme/<lang>/` (e.g. `theme/de/`).
 
 - Font Awesome Free 6.7.2. Icons: CC BY 4.0, fonts: SIL OFL 1.1, code: MIT.
   See `theme/fa/LICENSE.txt`.
-- Built on prosilver © phpBB Limited (GPL-2.0).
+- Base templates and structural CSS derived from prosilver © phpBB Limited (GPL-2.0).

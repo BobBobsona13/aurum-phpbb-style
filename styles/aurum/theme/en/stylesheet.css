@@ -1,2 +1,2 @@
-/* English language pack for Aurum: reuse prosilver's language images. */
-@import url("../../../prosilver/theme/en/stylesheet.css");
+/* Aurum: English language images */
+.online { background-image: url("./icon_user_online.gif"); }

@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.3.0 — 2026-12-02
+
+- **Standalone style.** Aurum no longer inherits from prosilver. Every template and
+  stylesheet now ships inside `styles/aurum/`, so the board keeps working with prosilver
+  deactivated or deleted. Previously, removing the parent caused a 500 error because
+  templates Aurum did not override could not be found.
+- Updated for **phpBB 3.3.19**. Base templates and structural CSS refreshed from 3.3.19,
+  including its fixes: return links on message pages, safer unread-topic links in forum
+  view, the new screen-reader-only text technique, and the corrected contact icon sprite.
+- Fixed duplicate `id="team"` on the team page when there is more than one group.
+- Removed the unused IE 8/9 stylesheet reference from popup pages.
+
 ## 1.2.0 — 2026-11-30
 
 Full audit of every page type (59 pages, dark and light, desktop and mobile, with and

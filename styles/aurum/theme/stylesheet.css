@@ -2,22 +2,24 @@
     --------------------------------------------------------------
 	Style name:			Aurum
 	Author:				Beyondchat Team
-	Based on style:		prosilver (the default phpBB 3.3.x style)
+	Version:			1.3.0 for phpBB 3.3.19
     --------------------------------------------------------------
-    prosilver's structural sheets are reused; its colours.css is
-    intentionally replaced by aurum.css, which holds every colour,
-    the layout and all motion for this style.
+    Aurum is a standalone style: it has no parent and loads nothing
+    from any other style folder. The structural sheets below are
+    derived from phpBB's prosilver (© phpBB Limited, GPL-2.0) and
+    ship inside Aurum. aurum.css holds every colour, the layout and
+    all motion for this style.
 */
 
-@import url("../../prosilver/theme/normalize.css?hash=48eb3f89");
-@import url("../../prosilver/theme/base.css?hash=7c5543be");
-@import url("../../prosilver/theme/utilities.css?hash=d8f72c42");
-@import url("../../prosilver/theme/common.css?hash=843d5d5f");
-@import url("../../prosilver/theme/links.css?hash=18286e16");
-@import url("../../prosilver/theme/content.css?hash=d0e24377");
-@import url("../../prosilver/theme/buttons.css?hash=56f0d25f");
-@import url("../../prosilver/theme/cp.css?hash=50d868ab");
-@import url("../../prosilver/theme/forms.css?hash=9016b55c");
-@import url("../../prosilver/theme/icons.css?hash=64da33ce");
-@import url("../../prosilver/theme/responsive.css?hash=c9d32cba");
-@import url("aurum.css?v=1.2.0");
+@import url("normalize.css?hash=4b5b46a0");
+@import url("base.css?hash=44f90325");
+@import url("utilities.css?hash=33f0032b");
+@import url("common.css?hash=8585c14d");
+@import url("links.css?hash=a7e7f9d2");
+@import url("content.css?hash=4351f0e8");
+@import url("buttons.css?hash=f3959a89");
+@import url("cp.css?hash=953990bc");
+@import url("forms.css?hash=011f04b0");
+@import url("icons.css?hash=267dfebb");
+@import url("responsive.css?hash=48e318fe");
+@import url("aurum.css?hash=1dda7415");
