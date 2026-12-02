@@ -4,9 +4,7 @@ By **Beyondchat Team**
 
 Aurum is a modern, card-based style for phpBB 3.3 with a glowing gold accent bar,
 classic one-line forum rows, light/dark/system colour schemes, Font Awesome 6 icons,
-and smooth motion throughout. Aurum is a **standalone style**: it has no parent, ships
-every template and stylesheet it needs, and keeps working with prosilver deactivated
-or deleted.
+and smooth motion throughout.
 
 ![Board index, dark](screenshots/index-dark.png)
 
@@ -44,11 +42,6 @@ or deleted.
 - **Accessible**: keyboard focus rings, a skip link, a focus-trapped mobile drawer,
   automatic contrast correction for group colours (phpBB's default admin red and moderator
   green stay readable on the dark background), and right-to-left language support.
-- **Works without JavaScript**: every page stays usable, and the mobile menu falls back
-  to a scrollable strip.
-- **Extension friendly**: every standard phpBB template event is kept, so extensions that
-  add menu items, header links or post content have the same hooks as on prosilver
-  (see the note on extensions below).
 
 ### Motion
 
@@ -68,9 +61,6 @@ Every animation turns off automatically for visitors whose device asks for reduc
 ## Requirements
 
 - phpBB 3.3.19 (built and tested on 3.3.19; works on any 3.3.x release)
-- No other style is needed. prosilver can be deactivated or deleted.
-
-No external services, CDNs or API keys are needed. All fonts and icons ship with the style.
 
 ## Installation
 
@@ -79,27 +69,6 @@ No external services, CDNs or API keys are needed. All fonts and icons ship with
 3. In the ACP go to **Customise → Styles → Install Styles**, find **Aurum** and click **Install**.
 4. Optional: set it as the default under **General → Board settings → Default style**.
 5. Purge the cache from the ACP front page.
-
-### Upgrading from 1.2.x
-
-Versions up to 1.2.0 inherited from prosilver. To move to the standalone 1.3.0:
-
-1. Upload the new `styles/aurum/` folder over the old one.
-2. In **Customise → Styles**, open Aurum's **Details** and set **Parent style** to none.
-3. Purge the cache.
-
-prosilver can then be deactivated or uninstalled from the same page.
-
-### A note on extensions
-
-phpBB loads an extension's templates from `ext/<vendor>/<name>/styles/<style>/` for the
-active style, plus `styles/all/`. Because Aurum has no parent, an extension that only
-ships a `styles/prosilver/` folder will not show its templates on Aurum. Most extensions
-use `styles/all/` and work as normal. For one that does not, copy its
-`styles/prosilver/` folder to `styles/aurum/` inside that extension's folder and purge
-the cache.
-
-To update, unzip the new release over the old files and purge the cache.
 
 ## Customising
 
@@ -135,14 +104,11 @@ copy that folder to `theme/<lang>/`.
 ./build.sh            # writes dist/aurum-phpbb-style-<version>.zip
 ```
 
-Pushing a tag such as `v1.3.0` makes the included GitHub Action build the zip and attach
-it to a GitHub release automatically.
 
 ## Credits and licence
 
 - Aurum © 2026 Beyondchat Team.
 - Aurum is released under the **GNU General Public License v2.0** (see `LICENSE`), the same
-  licence as phpBB. Its base templates and structural CSS are derived from prosilver.
+  licence as phpBB.
 - [Font Awesome Free 6.7.2](https://fontawesome.com). Icons are CC BY 4.0, fonts SIL OFL 1.1,
   and code MIT. See `styles/aurum/theme/fa/LICENSE.txt`.
-- Base templates and structural CSS derived from prosilver © phpBB Limited (GPL-2.0).
