@@ -31,7 +31,8 @@ and smooth motion throughout.
 - **Forum view**: accent page header, topic rows with letter avatars, and status flags for
   sticky, announcement, locked, poll and unread.
 - **Topic view**: post cards with a large avatar, online dot, rank, post count, AUTHOR badge,
-  hover tools, share-link button, styled quotes and code boxes, and an animated poll.
+  hover tools, share-link button, styled quotes and code boxes, and a poll with
+  clickable option cards.
 - **Quick reply**: the composer expands when clicked and has a BBCode toolbar.
   <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Enter</kbd> posts, and empty posts are blocked.
 - **Colour schemes**: dark (gold) and light (blue). Visitors switch between light, dark
@@ -55,12 +56,14 @@ and smooth motion throughout.
 - click ripples and tactile button presses
 - pulse rings on unread forums and notification badges
 - shimmer while avatars load
+- a gold shine that sweeps across primary buttons on hover
+- notices that slide in for copied links and scheme changes, with a gold countdown bar
 
 Every animation turns off automatically for visitors whose device asks for reduced motion.
 
 ## Requirements
 
-- phpBB 3.3.19 (built and tested on 3.3.19; works on any 3.3.x release)
+- phpBB 3.3.20 (built and tested on 3.3.20; also works on 3.3.19 and other 3.3.x releases)
 
 ## Installation
 
@@ -95,6 +98,10 @@ in the `.au-forumlist` rule.
 **Forum images**: set a *Forum image* in **ACP → Forums → edit forum**. It replaces the
 row icon as a rounded thumbnail.
 
+**Interface languages**: Aurum's own labels (scheme switcher, Share, quick-reply
+toolbar) are translated in `styles/aurum/template/aurum_lang.html` (English, German,
+French, Spanish, Italian, Dutch, Portuguese, Polish). Copy the `en` block to add another.
+
 **Other languages**: the style ships `theme/en/stylesheet.css`. For another language pack,
 copy that folder to `theme/<lang>/`.
 
@@ -103,6 +110,9 @@ copy that folder to `theme/<lang>/`.
 ```sh
 ./build.sh            # writes dist/aurum-phpbb-style-<version>.zip
 ```
+
+After changing a stylesheet, run `php build.php` first: it refreshes the `?hash=` values
+in `theme/stylesheet.css` so browsers load the new CSS, and also writes the zip.
 
 
 ## Credits and licence

@@ -1,4 +1,6 @@
 {% set au_forum_pages = ['index', 'viewforum', 'viewtopic', 'posting'] %}
+{# The backdrop must share the drawer's stacking context (the header), or it covers the drawer #}
+<div class="au-drawer-backdrop" data-au-close-drawer></div>
 <nav class="au-nav" id="au-nav" role="navigation" aria-label="{L_QUICK_LINKS}">
 	<div class="au-nav__drawer-head">
 		<span class="au-nav__drawer-title">{SITENAME}</span>

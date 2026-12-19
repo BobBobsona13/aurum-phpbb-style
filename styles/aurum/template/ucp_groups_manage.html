@@ -13,7 +13,8 @@
 	</fieldset>
 	<!-- ENDIF -->
 
-	<p>{L_GROUPS_EXPLAIN}</p>
+	{# GROUPS_MANAGE_EXPLAIN is new in phpBB 3.3.20; older boards fall back to GROUPS_EXPLAIN #}
+	<p>{% if lang_defined('GROUPS_MANAGE_EXPLAIN') %}{{ lang('GROUPS_MANAGE_EXPLAIN') }}{% else %}{{ lang('GROUPS_EXPLAIN') }}{% endif %}</p>
 
 	<!-- IF S_EDIT -->
 		<h3>{L_GROUP_DETAILS}</h3>
@@ -237,6 +238,10 @@
 		</ul>
 	<!-- ELSE -->
 		<p><strong>{L_NO_LEADERS}</strong></p>
+	<!-- ENDIF -->
+
+	<!-- IF S_LEADER_GROUPS_RESTRICTED -->
+		<p>{L_GROUP_LEADER_RESTRICTED}</p>
 	<!-- ENDIF -->
 
 	</div>

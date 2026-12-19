@@ -23,6 +23,12 @@
 	};
 	var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+	/* interface strings come from the template (aurum_lang.html), English as a fallback */
+	function label(name, fallback) {
+		var value = document.body ? document.body.getAttribute('data-au-l-' + name) : null;
+		return value || fallback;
+	}
+
 	function $all(selector, scope) {
 		return Array.prototype.slice.call((scope || document).querySelectorAll(selector));
 	}
@@ -33,31 +39,178 @@
 		}
 	}
 
-	/* ---------------------------------------------------------------- toast */
-	var toastTimer;
-	function toast(message) {
-		var el = document.getElementById('au-toast');
-		if (!el) {
-			el = document.createElement('div');
-			el.id = 'au-toast';
-			el.className = 'au-toast';
-			el.setAttribute('role', 'status');
-			el.setAttribute('aria-live', 'polite');
-			document.body.appendChild(el);
+	/* ---------------------------------------------------------------- toast
+	   Notices stack in the corner (above the tab bar on phones), newest at the
+	   bottom, at most three. Each has an icon, a close button and a gold bar
+	   that drains while it counts down; hovering or focusing pauses it.
+	   The same message twice restarts the first notice instead of stacking. */
+	var TOAST_TIME = 3600;
+	var TOAST_MAX = 3;
+	var TOAST_ICONS = { success: 'fa-check', info: 'fa-info', error: 'fa-exclamation' };
+
+	function toastRegion() {
+		var region = document.getElementById('au-toasts');
+		if (!region) {
+			region = document.createElement('div');
+			region.id = 'au-toasts';
+			region.className = 'au-toasts';
+			document.body.appendChild(region);
 		}
-		el.textContent = message;
-		el.classList.remove('is-visible');
-		// force reflow so the animation restarts
-		void el.offsetWidth;
-		el.classList.add('is-visible');
-		window.clearTimeout(toastTimer);
-		toastTimer = window.setTimeout(function () {
-			el.classList.remove('is-visible');
-		}, 2600);
+		return region;
 	}
+
+	/* screen readers hear only the message, not the close button */
+	function announce(message) {
+		var live = document.getElementById('au-toast-live');
+		if (!live) {
+			live = document.createElement('div');
+			live.id = 'au-toast-live';
+			live.className = 'sr-only';
+			live.setAttribute('role', 'status');
+			live.setAttribute('aria-live', 'polite');
+			document.body.appendChild(live);
+		}
+		live.textContent = '';
+		window.setTimeout(function () { live.textContent = message; }, 60);
+	}
+
+	function closeToast(item) {
+		if (!item || item.auClosing) {
+			return;
+		}
+		item.auClosing = true;
+		window.clearTimeout(item.auTimer);
+		item.classList.remove('is-visible');
+		item.classList.add('is-leaving');
+		window.setTimeout(function () {
+			if (item.parentNode) {
+				item.parentNode.removeChild(item);
+			}
+		}, reduceMotion ? 0 : 320);
+	}
+
+	function runToastTimer(item) {
+		window.clearTimeout(item.auTimer);
+		item.auStarted = Date.now();
+		item.auTimer = window.setTimeout(function () { closeToast(item); }, item.auLeft);
+	}
+
+	function pauseToast(item) {
+		if (item.auPaused || item.auClosing) {
+			return;
+		}
+		item.auPaused = true;
+		window.clearTimeout(item.auTimer);
+		item.auLeft = Math.max(400, item.auLeft - (Date.now() - item.auStarted));
+		item.classList.add('is-paused');
+	}
+
+	function resumeToast(item) {
+		if (!item.auPaused || item.auClosing) {
+			return;
+		}
+		item.auPaused = false;
+		item.classList.remove('is-paused');
+		runToastTimer(item);
+	}
+
+	function restartToast(item) {
+		item.auLeft = TOAST_TIME;
+		item.auPaused = false;
+		item.classList.remove('is-paused', 'is-bumped');
+		var bar = item.querySelector('.au-toast__bar');
+		if (bar) {
+			bar.style.animation = 'none';
+			void bar.offsetWidth;
+			bar.style.animation = '';
+		}
+		void item.offsetWidth;
+		item.classList.add('is-bumped');
+		runToastTimer(item);
+	}
+
+	function toast(message, type) {
+		if (!message || !document.body) {
+			return;
+		}
+		type = TOAST_ICONS[type] ? type : 'success';
+		announce(message);
+		var region = toastRegion();
+		var open = $all('.au-toast:not(.is-leaving)', region);
+
+		for (var i = 0; i < open.length; i++) {
+			if (open[i].auMessage === message) {
+				restartToast(open[i]);
+				return;
+			}
+		}
+		while (open.length >= TOAST_MAX) {
+			closeToast(open.shift());
+		}
+
+		var item = document.createElement('div');
+		item.className = 'au-toast au-toast--' + type;
+		item.auMessage = message;
+		item.auLeft = TOAST_TIME;
+		item.style.setProperty('--au-toast-time', TOAST_TIME + 'ms');
+
+		var icon = document.createElement('span');
+		icon.className = 'au-toast__icon';
+		icon.setAttribute('aria-hidden', 'true');
+		icon.innerHTML = '<i class="icon ' + TOAST_ICONS[type] + ' fa-fw"></i>';
+
+		var text = document.createElement('span');
+		text.className = 'au-toast__text';
+		text.textContent = message;
+
+		var close = document.createElement('button');
+		close.type = 'button';
+		close.className = 'au-toast__close';
+		close.setAttribute('aria-label', label('close', 'Close'));
+		close.innerHTML = '<i class="icon fa-times fa-fw" aria-hidden="true"></i>';
+		on(close, 'click', function () { closeToast(item); });
+
+		var bar = document.createElement('span');
+		bar.className = 'au-toast__bar';
+		bar.setAttribute('aria-hidden', 'true');
+
+		item.appendChild(icon);
+		item.appendChild(text);
+		item.appendChild(close);
+		item.appendChild(bar);
+		region.appendChild(item);
+
+		on(item, 'mouseenter', function () { pauseToast(item); });
+		on(item, 'mouseleave', function () { resumeToast(item); });
+		on(item, 'focusin', function () { pauseToast(item); });
+		on(item, 'focusout', function (event) {
+			if (!item.contains(event.relatedTarget)) {
+				resumeToast(item);
+			}
+		});
+
+		void item.offsetWidth;
+		item.classList.add('is-visible');
+		runToastTimer(item);
+	}
+
+	on(document, 'keydown', function (event) {
+		if (event.key === 'Escape') {
+			var region = document.getElementById('au-toasts');
+			var item = region && document.activeElement && region.contains(document.activeElement)
+				? document.activeElement.closest('.au-toast') : null;
+			if (item) {
+				closeToast(item);
+			}
+		}
+	});
 
 	/* --------------------------------------------------------- colour scheme */
 	var systemQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+
+	function validScheme(pref) {
+		return pref === 'light' || pref === 'system' ? pref : 'dark';
+	}
 
 	function resolveScheme(pref) {
 		if (pref === 'system') {
@@ -79,18 +232,25 @@
 			meta.setAttribute('content', scheme === 'light' ? '#121b31' : '#121417');
 		}
 		$all('[data-au-scheme-set]').forEach(function (btn) {
-			btn.setAttribute('aria-checked', btn.getAttribute('data-au-scheme-set') === pref ? 'true' : 'false');
+			btn.setAttribute('aria-pressed', btn.getAttribute('data-au-scheme-set') === pref ? 'true' : 'false');
 		});
 	}
 
 	function initScheme() {
-		var pref = store.get('aurum-scheme', 'dark');
+		var pref = validScheme(store.get('aurum-scheme', 'dark'));
 		applyScheme(pref, false);
 		$all('[data-au-scheme-set]').forEach(function (btn) {
 			on(btn, 'click', function () {
-				var value = btn.getAttribute('data-au-scheme-set');
+				var value = validScheme(btn.getAttribute('data-au-scheme-set'));
+				var changed = validScheme(store.get('aurum-scheme', 'dark')) !== value;
 				store.set('aurum-scheme', value);
 				applyScheme(value, true);
+				if (changed) {
+					var name = btn.querySelector('.sr-only');
+					var group = btn.closest('[aria-label]');
+					var title = group ? group.getAttribute('aria-label') : '';
+					toast((title ? title + ': ' : '') + (name ? name.textContent : value), 'info');
+				}
 			});
 		});
 		if (systemQuery) {
@@ -223,9 +383,17 @@
 			if (!btn || !id) {
 				return;
 			}
+			var heading = cat.querySelector('.au-box__title');
+			var catName = heading ? heading.textContent.trim() : '';
 			function render(isCollapsed) {
 				cat.classList.toggle('is-collapsed', isCollapsed);
 				btn.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+				var text = btn.getAttribute(isCollapsed ? 'data-label-expand' : 'data-label-collapse');
+				if (text) {
+					// the balloon tooltip parks the title in data-au-title while it is shown
+					btn.setAttribute(btn.hasAttribute('data-au-title') ? 'data-au-title' : 'title', text);
+					btn.setAttribute('aria-label', catName ? text + ': ' + catName : text);
+				}
 				var body = cat.querySelector('.au-category__body');
 				if (body) {
 					if (isCollapsed) {
@@ -362,6 +530,14 @@
 			}
 		});
 
+		// the shortcut is Cmd + Enter on Apple keyboards
+		if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) {
+			var key = form.querySelector('.au-qr__hint kbd');
+			if (key) {
+				key.textContent = '⌘';
+			}
+		}
+
 		// keep the subject from collapsing away if the server sent one back with an error
 		if (textarea.value.trim() || (subject && document.activeElement === subject)) {
 			expand();
@@ -376,24 +552,59 @@
 				return;
 			}
 			event.preventDefault();
-			var url;
-			try {
-				url = new URL(btn.getAttribute('data-au-share'), window.location.href).href;
-			} catch (e) {
-				url = window.location.href;
-			}
+			var url = shareUrl(btn.getAttribute('data-au-share'));
 			var title = document.title;
 			if (navigator.share && window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
 				navigator.share({ title: title, url: url }).catch(function () { /* dismissed */ });
 				return;
 			}
-			var done = function () { toast('Link copied'); };
+			var done = function () { toast(label('copied', 'Link copied')); };
 			if (navigator.clipboard && window.isSecureContext) {
-				navigator.clipboard.writeText(url).then(done, function () { window.prompt('Copy link', url); });
+				navigator.clipboard.writeText(url).then(done, function () { copyFallback(url, done); });
 			} else {
-				window.prompt('Copy link', url);
+				copyFallback(url, done);
 			}
 		});
+	}
+
+	// Absolute http(s) link without phpBB's session id: phpBB appends ?sid=
+	// until the visitor's cookies are set, and a shared link must never carry it.
+	function shareUrl(raw) {
+		var url;
+		try {
+			url = new URL(raw || '', window.location.href);
+		} catch (e) {
+			url = new URL(window.location.href);
+		}
+		if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+			url = new URL(window.location.href);
+		}
+		url.searchParams.delete('sid');
+		return url.href;
+	}
+
+	// Boards served over plain http have no async clipboard API
+	function copyFallback(text, done) {
+		var area = document.createElement('textarea');
+		area.value = text;
+		area.setAttribute('readonly', '');
+		area.style.position = 'fixed';
+		area.style.top = '0';
+		area.style.opacity = '0';
+		document.body.appendChild(area);
+		area.select();
+		var copied = false;
+		try {
+			copied = document.execCommand('copy');
+		} catch (e) { /* not supported */ }
+		document.body.removeChild(area);
+		if (copied) {
+			done();
+			return;
+		}
+		try {
+			window.prompt(label('copy', 'Copy this link'), text);
+		} catch (e) { /* prompts disabled */ }
 	}
 
 	/* -------------------------------------------------------------- ripple */
@@ -645,7 +856,9 @@
 				el.setAttribute('data-au-colour', original);
 			}
 			el.style.color = original;
-			var fg = parseColour(getComputedStyle(el).color);
+			// read the stored value, not the computed one: during the scheme cross-fade
+			// the computed colour is a half-way mix and gives a wrong result
+			var fg = parseColour(el.style.color) || parseColour(getComputedStyle(el).color);
 			if (!fg) {
 				return;
 			}
@@ -667,7 +880,13 @@
 		fixGroupColours();
 		// re-run after a scheme switch (the attribute changes on <html>)
 		if ('MutationObserver' in window) {
-			new MutationObserver(function () { window.requestAnimationFrame(fixGroupColours); })
+			var timer;
+			new MutationObserver(function () {
+				window.requestAnimationFrame(fixGroupColours);
+				// backgrounds fade for 0.4s after a switch: measure again once they settle
+				window.clearTimeout(timer);
+				timer = window.setTimeout(fixGroupColours, 480);
+			})
 				.observe(root, { attributes: true, attributeFilter: ['data-au-scheme'] });
 		}
 	}

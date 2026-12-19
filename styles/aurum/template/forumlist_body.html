@@ -11,8 +11,8 @@
 		<div class="au-box__header au-glowbar">
 			<!-- EVENT forumlist_body_category_header_row_prepend -->
 			<h2 class="au-box__title"><!-- IF forumrow.S_IS_CAT --><a href="{forumrow.U_VIEWFORUM}">{forumrow.FORUM_NAME}</a><!-- ELSE -->{L_FORUMS}<!-- ENDIF --></h2>
-			<button type="button" class="au-icon-btn au-category__toggle" data-au-collapse aria-expanded="true" title="Collapse">
-				<i class="icon fa-chevron-up fa-fw" aria-hidden="true"></i><span class="sr-only">Collapse</span>
+			<button type="button" class="au-icon-btn au-category__toggle" data-au-collapse aria-expanded="true" title="{L_COLLAPSE_VIEW}" data-label-collapse="{L_COLLAPSE_VIEW}" data-label-expand="{L_EXPAND_VIEW}"<!-- IF forumrow.S_IS_CAT --> aria-label="{L_COLLAPSE_VIEW}: {forumrow.FORUM_NAME}"<!-- ENDIF -->>
+				<i class="icon fa-chevron-up fa-fw" aria-hidden="true"></i>
 			</button>
 			<!-- EVENT forumlist_body_category_header_row_append -->
 		</div>
@@ -23,9 +23,9 @@
 
 	<!-- IF not forumrow.S_IS_CAT -->
 		<!-- EVENT forumlist_body_forum_row_before -->
-		<article class="au-forum row<!-- IF forumrow.S_UNREAD_FORUM --> is-unread<!-- ENDIF --><!-- IF forumrow.S_IS_LINK --> is-link<!-- ENDIF --><!-- IF forumrow.S_LOCKED_FORUM --> is-locked<!-- ENDIF --><!-- IF forumrow.FORUM_IMAGE --> has-image<!-- ENDIF -->" data-forum-id="{forumrow.FORUM_ID}" title="{% if forumrow.S_IS_LINK %}{{ lang('FORUM_LINK') }}{% else %}{{ forumrow.FORUM_FOLDER_IMG_ALT }}{% endif %}">
+		<article class="au-forum row<!-- IF forumrow.S_UNREAD_FORUM --> is-unread<!-- ENDIF --><!-- IF forumrow.S_IS_LINK --> is-link<!-- ENDIF --><!-- IF forumrow.S_LOCKED_FORUM --> is-locked<!-- ENDIF --><!-- IF forumrow.FORUM_IMAGE --> has-image<!-- ENDIF -->" data-forum-id="{forumrow.FORUM_ID}">
 			<!-- EVENT forumlist_body_forum_row_prepend -->
-			<div class="au-forum__icon-cell">
+			<div class="au-forum__icon-cell" title="{% if forumrow.S_IS_LINK %}{{ lang('FORUM_LINK') }}{% else %}{{ forumrow.FORUM_FOLDER_IMG_ALT }}{% endif %}">
 				<!-- IF forumrow.FORUM_IMAGE -->
 					<!-- EVENT forumlist_body_forum_image_before -->
 					<a href="{forumrow.U_VIEWFORUM}" class="au-forum__thumb forum-image" tabindex="-1" aria-hidden="true"><!-- EVENT forumlist_body_forum_image_prepend -->{forumrow.FORUM_IMAGE}<!-- EVENT forumlist_body_forum_image_append --></a>
@@ -52,6 +52,7 @@
 					<!-- ENDIF -->
 				</h3>
 				<!-- IF forumrow.FORUM_DESC --><div class="au-forum__desc">{forumrow.FORUM_DESC}</div><!-- ENDIF -->
+				{% EVENT forumlist_body_forum_desc_after %}
 				<!-- IF forumrow.MODERATORS -->
 					<div class="au-forum__mods"><i class="icon fa-shield fa-fw" aria-hidden="true"></i><strong>{forumrow.L_MODERATOR_STR}{L_COLON}</strong> {forumrow.MODERATORS}</div>
 				<!-- ENDIF -->

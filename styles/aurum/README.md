@@ -14,8 +14,11 @@ parent and does not need prosilver or any other style to be installed.
    and tick "Override user style" if you want everyone on it.
 4. ACP → General → Purge the cache.
 
-Built for phpBB 3.3.19 (works on any 3.3.x). No other style is required. No external
+Built for phpBB 3.3.20 (works on any 3.3.x). No other style is required. No external
 services or API keys are needed. Everything is served from your own site.
+
+Upgrading from 1.3.x: upload this folder over the old one, then ACP → General →
+Purge the cache.
 
 Upgrading from 1.2.x (which inherited from prosilver): upload this folder over the old
 one, set Aurum's Parent style to none under ACP → Customise → Styles → Details, then
@@ -68,8 +71,17 @@ Change `--au-accent` / `--au-accent-rgb` to recolour the whole style.
   in the `.au-forumlist` rule of `theme/aurum.css`.
 - **Default scheme:** visitors get dark until they pick one in the footer.
 
-Other languages: the style ships `theme/en/stylesheet.css`. For another language pack,
-copy that folder to `theme/<lang>/` (e.g. `theme/de/`).
+## Languages
+
+Everything phpBB itself says comes from your installed language packs. The few labels
+Aurum adds (colour scheme switch, Share, editor buttons, "Link copied"...) live in
+`template/aurum_lang.html`. English, German, French, Spanish, Italian, Dutch,
+Portuguese and Polish are included. To add a language, copy the `'en'` block there,
+rename it to the language's first two letters (`sv`, `ru`...) and translate the values.
+Missing strings fall back to English.
+
+The style ships `theme/en/stylesheet.css`. For another language pack, copy that folder
+to `theme/<lang>/` (e.g. `theme/de/`).
 
 ## Credits
 

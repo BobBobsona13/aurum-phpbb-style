@@ -1,3 +1,16 @@
-{# Letter avatar used wherever phpBB gives no avatar image. Pass au_name and optional au_size (xs, sm, md, lg). #}
-{% set au_letter_name = au_name|default('?')|trim %}
-<span class="au-letter au-letter--{{ au_size|default('sm') }}" data-hue="{{ au_letter_name|length % 8 }}" aria-hidden="true">{{ au_letter_name|slice(0, 1)|upper }}</span>
+{#
+	Letter avatar used wherever phpBB gives no avatar image.
+	Pass au_name and optional au_size (xs, sm, md, lg).
+	phpBB hands usernames over HTML-escaped ("&amp;Bob"), so entities are decoded
+	before taking the first letter and the letter is escaped again on output.
+	The colour (data-hue 0-7) comes from the first two characters and the length,
+	so different names of the same length no longer share one colour.
+#}
+{% set au_letter_name = au_name|default('')|striptags|replace({'&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#039;': "'", '&#39;': "'"})|trim %}
+{% if au_letter_name == '' %}{% set au_letter_name = '?' %}{% endif %}
+{% set au_chars = 'abcdefghijklmnopqrstuvwxyz0123456789' %}
+{% set au_c1 = au_letter_name|slice(0, 1)|lower %}
+{% set au_c2 = au_letter_name|slice(1, 1)|lower %}
+{% set au_i1 = au_chars|split(au_c1)|first|length %}
+{% set au_i2 = au_c2 != '' ? au_chars|split(au_c2)|first|length : 0 %}
+<span class="au-letter au-letter--{{ au_size|default('sm') }}" data-hue="{{ (au_i1 + au_i2 * 3 + au_letter_name|length) % 8 }}" aria-hidden="true">{{ au_letter_name|slice(0, 1)|upper|e }}</span>

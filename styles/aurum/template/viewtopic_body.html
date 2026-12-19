@@ -1,4 +1,5 @@
 <!-- INCLUDE overall_header.html -->
+{% import 'aurum_lang.html' as au %}
 
 <div class="au-pagehead au-pagehead--topic">
 	<div class="au-pagehead__row">
@@ -8,8 +9,8 @@
 			<!-- EVENT viewtopic_topic_title_after -->
 		</div>
 		<div class="au-pagehead__actions">
-			<button type="button" class="button au-btn au-btn--soft au-btn--sm" data-au-share="{U_VIEW_TOPIC}" title="{L_VIEW_TOPIC}">
-				<i class="icon fa-share-alt fa-fw" aria-hidden="true"></i><span>Share</span>
+			<button type="button" class="button au-btn au-btn--soft au-btn--sm" data-au-share="{U_VIEW_TOPIC}" title="{{ au.t('COPY_LINK', S_USER_LANG) }}">
+				<i class="icon fa-share-alt fa-fw" aria-hidden="true"></i><span>{{ au.t('SHARE', S_USER_LANG) }}</span>
 			</button>
 			<!-- IF not S_IS_BOT and U_WATCH_TOPIC -->
 				<a href="{U_WATCH_TOPIC}" class="button au-btn au-btn--soft au-btn--sm watch-topic-link" title="{S_WATCH_TOPIC_TITLE}" data-ajax="toggle_link" data-toggle-class="icon <!-- IF S_WATCHING_TOPIC -->fa-bell<!-- ELSE -->fa-bell-slash<!-- ENDIF --> fa-fw" data-toggle-text="{S_WATCH_TOPIC_TOGGLE}" data-toggle-url="{U_WATCH_TOPIC_TOGGLE}" data-update-all=".watch-topic-link">
@@ -172,7 +173,7 @@
 						<!-- IF postrow.U_POST_AUTHOR --></a><!-- ELSE --></span><!-- ENDIF -->
 					<!-- ENDIF -->
 					<!-- IF not postrow.S_POST_HIDDEN and postrow.U_POST_AUTHOR -->
-						<span class="au-avatarstack__status<!-- IF postrow.S_ONLINE --> is-online<!-- ENDIF -->" title="<!-- IF postrow.S_ONLINE -->{L_ONLINE}<!-- ELSE -->{L_OFFLINE}<!-- ENDIF -->"></span>
+						<span class="au-avatarstack__status<!-- IF postrow.S_ONLINE --> is-online<!-- ENDIF -->" role="img" aria-label="<!-- IF postrow.S_ONLINE -->{L_ONLINE}<!-- ELSE -->{L_OFFLINE}<!-- ENDIF -->" title="<!-- IF postrow.S_ONLINE -->{L_ONLINE}<!-- ELSE -->{L_OFFLINE}<!-- ENDIF -->"></span>
 					<!-- ENDIF -->
 					<!-- EVENT viewtopic_body_avatar_after -->
 				</div>
@@ -315,8 +316,8 @@
 							</li>
 						<!-- ENDIF -->
 						<li>
-							<button type="button" class="button button-icon-only" data-au-share="{postrow.U_MINI_POST}" title="{postrow.MINI_POST}">
-								<i class="icon fa-share-alt fa-fw" aria-hidden="true"></i><span class="sr-only">{postrow.MINI_POST}</span>
+							<button type="button" class="button button-icon-only" data-au-share="{postrow.U_MINI_POST}" title="{{ au.t('COPY_LINK', S_USER_LANG) }}">
+								<i class="icon fa-share-alt fa-fw" aria-hidden="true"></i><span class="sr-only">{{ au.t('SHARE', S_USER_LANG) }}</span>
 							</button>
 						</li>
 						<!-- EVENT viewtopic_body_post_buttons_after -->

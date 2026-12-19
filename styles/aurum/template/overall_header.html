@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+{% import 'aurum_lang.html' as au %}
 <html dir="{S_CONTENT_DIRECTION}" lang="{S_USER_LANG}" data-au-scheme="dark" data-au-pref="dark">
 <head>
 <meta charset="utf-8" />
@@ -9,6 +10,7 @@
 	(function (d) {
 		var pref = 'dark', scheme;
 		try { pref = localStorage.getItem('aurum-scheme') || 'dark'; } catch (e) {}
+		if (pref !== 'light' && pref !== 'system') { pref = 'dark'; }
 		scheme = pref;
 		if (pref === 'system') {
 			scheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
@@ -68,7 +70,7 @@
 <!-- EVENT overall_header_stylesheets_after -->
 
 </head>
-<body id="phpbb" class="nojs notouch section-{SCRIPT_NAME} {S_CONTENT_DIRECTION} {BODY_CLASS} au-body<!-- IF S_USER_LOGGED_IN --> au-member<!-- ELSE --> au-guest<!-- ENDIF -->">
+<body id="phpbb" class="nojs notouch section-{SCRIPT_NAME} {S_CONTENT_DIRECTION} {BODY_CLASS} au-body<!-- IF S_USER_LOGGED_IN --> au-member<!-- ELSE --> au-guest<!-- ENDIF -->" data-au-l-copied="{{ au.t('LINK_COPIED', S_USER_LANG) }}" data-au-l-copy="{{ au.t('COPY_LINK', S_USER_LANG) }}" data-au-l-close="{{ au.t('CLOSE', S_USER_LANG) }}">
 
 <!-- EVENT overall_header_body_before -->
 

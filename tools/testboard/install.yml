@@ -1,0 +1,33 @@
+installer:
+    admin:
+        name: admin
+        password: CHANGE_ME
+        email: admin@example.test
+    board:
+        lang: en
+        name: Aurum Test Board
+        description: A gold standard community
+    database:
+        dbms: sqlite3
+        dbhost: BOARD_DIR/board.db
+        dbport: ~
+        dbuser: ~
+        dbpasswd: ~
+        dbname: ~
+        table_prefix: phpbb_
+    email:
+        enabled: false
+        smtp_delivery : ~
+        smtp_host: ~
+        smtp_port: ~
+        smtp_auth: ~
+        smtp_user: ~
+        smtp_pass: ~
+    server:
+        cookie_secure: false
+        server_protocol: http://
+        force_server_vars: false
+        server_name: localhost
+        server_port: 8088
+        script_path: /
+    extensions: []

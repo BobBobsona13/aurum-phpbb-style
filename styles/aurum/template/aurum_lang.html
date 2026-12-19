@@ -1,0 +1,75 @@
+{#
+	Aurum interface strings - by Beyondchat Team
+	phpBB has no language keys for the few labels Aurum adds (colour scheme,
+	share, editor buttons...). They live here, so a board can translate them
+	without touching any other template.
+
+	Use:   {% import 'aurum_lang.html' as au %}  then  {{ au.t('SHARE', S_USER_LANG) }}
+	Add a language: copy the 'en' block, rename it to the language's first two
+	letters (as in S_USER_LANG: de, fr, es...) and translate the values.
+	Keep values free of double quotes: they are used inside HTML attributes.
+	Missing keys fall back to English.
+#}
+{% macro t(key, lang) -%}
+{%- set strings = {
+	'en': {
+		'SCHEME': 'Colour scheme', 'SCHEME_LIGHT': 'Light', 'SCHEME_DARK': 'Dark', 'SCHEME_SYSTEM': 'Match device',
+		'SHARE': 'Share', 'LINK_COPIED': 'Link copied', 'COPY_LINK': 'Copy this link',
+		'FORMATTING': 'Formatting', 'BOLD': 'Bold', 'ITALIC': 'Italic', 'UNDERLINE': 'Underline',
+		'QUOTE': 'Quote', 'CODE': 'Code', 'LIST': 'List', 'LINK': 'Link', 'IMAGE': 'Image',
+		'SEND_SHORTCUT': 'to send', 'CLOSE': 'Close', 'MENU': 'Menu', 'STYLE_BY': 'Style %1$s by %2$s',
+	},
+	'de': {
+		'SCHEME': 'Farbschema', 'SCHEME_LIGHT': 'Hell', 'SCHEME_DARK': 'Dunkel', 'SCHEME_SYSTEM': 'Wie Gerät',
+		'SHARE': 'Teilen', 'LINK_COPIED': 'Link kopiert', 'COPY_LINK': 'Diesen Link kopieren',
+		'FORMATTING': 'Formatierung', 'BOLD': 'Fett', 'ITALIC': 'Kursiv', 'UNDERLINE': 'Unterstrichen',
+		'QUOTE': 'Zitat', 'CODE': 'Code', 'LIST': 'Liste', 'LINK': 'Link', 'IMAGE': 'Bild',
+		'SEND_SHORTCUT': 'zum Senden', 'CLOSE': 'Schließen', 'MENU': 'Menü', 'STYLE_BY': 'Style %1$s von %2$s',
+	},
+	'fr': {
+		'SCHEME': 'Thème de couleurs', 'SCHEME_LIGHT': 'Clair', 'SCHEME_DARK': 'Sombre', 'SCHEME_SYSTEM': 'Comme l’appareil',
+		'SHARE': 'Partager', 'LINK_COPIED': 'Lien copié', 'COPY_LINK': 'Copier ce lien',
+		'FORMATTING': 'Mise en forme', 'BOLD': 'Gras', 'ITALIC': 'Italique', 'UNDERLINE': 'Souligné',
+		'QUOTE': 'Citation', 'CODE': 'Code', 'LIST': 'Liste', 'LINK': 'Lien', 'IMAGE': 'Image',
+		'SEND_SHORTCUT': 'pour envoyer', 'CLOSE': 'Fermer', 'MENU': 'Menu', 'STYLE_BY': 'Style %1$s par %2$s',
+	},
+	'es': {
+		'SCHEME': 'Esquema de color', 'SCHEME_LIGHT': 'Claro', 'SCHEME_DARK': 'Oscuro', 'SCHEME_SYSTEM': 'Según el dispositivo',
+		'SHARE': 'Compartir', 'LINK_COPIED': 'Enlace copiado', 'COPY_LINK': 'Copiar este enlace',
+		'FORMATTING': 'Formato', 'BOLD': 'Negrita', 'ITALIC': 'Cursiva', 'UNDERLINE': 'Subrayado',
+		'QUOTE': 'Cita', 'CODE': 'Código', 'LIST': 'Lista', 'LINK': 'Enlace', 'IMAGE': 'Imagen',
+		'SEND_SHORTCUT': 'para enviar', 'CLOSE': 'Cerrar', 'MENU': 'Menú', 'STYLE_BY': 'Estilo %1$s por %2$s',
+	},
+	'it': {
+		'SCHEME': 'Schema colori', 'SCHEME_LIGHT': 'Chiaro', 'SCHEME_DARK': 'Scuro', 'SCHEME_SYSTEM': 'Come il dispositivo',
+		'SHARE': 'Condividi', 'LINK_COPIED': 'Link copiato', 'COPY_LINK': 'Copia questo link',
+		'FORMATTING': 'Formattazione', 'BOLD': 'Grassetto', 'ITALIC': 'Corsivo', 'UNDERLINE': 'Sottolineato',
+		'QUOTE': 'Citazione', 'CODE': 'Codice', 'LIST': 'Elenco', 'LINK': 'Link', 'IMAGE': 'Immagine',
+		'SEND_SHORTCUT': 'per inviare', 'CLOSE': 'Chiudi', 'MENU': 'Menu', 'STYLE_BY': 'Stile %1$s di %2$s',
+	},
+	'nl': {
+		'SCHEME': 'Kleurenschema', 'SCHEME_LIGHT': 'Licht', 'SCHEME_DARK': 'Donker', 'SCHEME_SYSTEM': 'Zoals apparaat',
+		'SHARE': 'Delen', 'LINK_COPIED': 'Link gekopieerd', 'COPY_LINK': 'Kopieer deze link',
+		'FORMATTING': 'Opmaak', 'BOLD': 'Vet', 'ITALIC': 'Cursief', 'UNDERLINE': 'Onderstreept',
+		'QUOTE': 'Citaat', 'CODE': 'Code', 'LIST': 'Lijst', 'LINK': 'Link', 'IMAGE': 'Afbeelding',
+		'SEND_SHORTCUT': 'om te verzenden', 'CLOSE': 'Sluiten', 'MENU': 'Menu', 'STYLE_BY': 'Stijl %1$s door %2$s',
+	},
+	'pt': {
+		'SCHEME': 'Esquema de cores', 'SCHEME_LIGHT': 'Claro', 'SCHEME_DARK': 'Escuro', 'SCHEME_SYSTEM': 'Igual ao dispositivo',
+		'SHARE': 'Partilhar', 'LINK_COPIED': 'Link copiado', 'COPY_LINK': 'Copiar este link',
+		'FORMATTING': 'Formatação', 'BOLD': 'Negrito', 'ITALIC': 'Itálico', 'UNDERLINE': 'Sublinhado',
+		'QUOTE': 'Citação', 'CODE': 'Código', 'LIST': 'Lista', 'LINK': 'Link', 'IMAGE': 'Imagem',
+		'SEND_SHORTCUT': 'para enviar', 'CLOSE': 'Fechar', 'MENU': 'Menu', 'STYLE_BY': 'Estilo %1$s por %2$s',
+	},
+	'pl': {
+		'SCHEME': 'Schemat kolorów', 'SCHEME_LIGHT': 'Jasny', 'SCHEME_DARK': 'Ciemny', 'SCHEME_SYSTEM': 'Jak urządzenie',
+		'SHARE': 'Udostępnij', 'LINK_COPIED': 'Skopiowano link', 'COPY_LINK': 'Skopiuj ten link',
+		'FORMATTING': 'Formatowanie', 'BOLD': 'Pogrubienie', 'ITALIC': 'Kursywa', 'UNDERLINE': 'Podkreślenie',
+		'QUOTE': 'Cytat', 'CODE': 'Kod', 'LIST': 'Lista', 'LINK': 'Link', 'IMAGE': 'Obraz',
+		'SEND_SHORTCUT': 'aby wysłać', 'CLOSE': 'Zamknij', 'MENU': 'Menu', 'STYLE_BY': 'Styl %1$s od %2$s',
+	},
+} -%}
+{%- set code = lang|default('en')|lower|slice(0, 2) -%}
+{%- set table = strings[code] is defined ? strings[code] : strings['en'] -%}
+{{- table[key] is defined ? table[key] : (strings['en'][key] is defined ? strings['en'][key] : key) -}}
+{%- endmacro %}
