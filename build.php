@@ -6,7 +6,7 @@
  *
  * 1. Refreshes the ?hash= cache-busters in theme/stylesheet.css from each sheet's
  *    contents, so browsers fetch the new CSS after an upgrade.
- * 2. Writes dist/aurum-phpbb-style-<style_version>.zip with styles/aurum/ at the top.
+ * 2. Writes dist/aurum-phpbb-style-<style_version>.zip with aurum/ at the top, as phpBB.com requires.
  */
 
 $root  = __DIR__;
@@ -55,7 +55,7 @@ $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($style, Fi
 $count = 0;
 foreach ($files as $file)
 {
-	$relative = 'styles/aurum/' . str_replace('\\', '/', substr($file->getPathname(), strlen($style) + 1));
+	$relative = 'aurum/' . str_replace('\\', '/', substr($file->getPathname(), strlen($style) + 1));
 	if ($file->isDir())
 	{
 		$zip->addEmptyDir($relative);

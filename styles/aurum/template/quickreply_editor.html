@@ -41,7 +41,7 @@
 				<fieldset class="submit-buttons au-qr__footer">
 					{S_FORM_TOKEN}
 					{QR_HIDDEN_FIELDS}
-					<span class="au-qr__hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> {{ au.t('SEND_SHORTCUT', S_USER_LANG) }}</span>
+					<span class="au-qr__hint"><kbd>{{ au.t('KEY_CTRL', S_USER_LANG) }}</kbd> + <kbd>{{ au.t('KEY_ENTER', S_USER_LANG) }}</kbd> {{ au.t('SEND_SHORTCUT', S_USER_LANG) }}</span>
 					<button type="submit" accesskey="f" name="preview" value="{L_FULL_EDITOR}" class="button2 au-btn au-btn--soft" id="qr_full_editor"><i class="icon fa-expand fa-fw" aria-hidden="true"></i><span>{L_FULL_EDITOR}</span></button>
 					<button type="submit" accesskey="s" name="post" value="{L_SUBMIT}" class="button1 au-btn au-btn--primary au-qr__send"><span class="au-qr__sendlabel">{L_SUBMIT}</span><i class="icon fa-paper-plane fa-fw" aria-hidden="true"></i><span class="au-dots" aria-hidden="true"><i></i><i></i><i></i></span></button>
 				</fieldset>

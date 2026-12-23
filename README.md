@@ -14,7 +14,7 @@ and smooth motion throughout.
 
 | Quick reply | Mobile |
 | --- | --- |
-| ![Quick reply composer](screenshots/quick-reply.png) | ![Mobile menu](screenshots/mobile-menu.png) |
+| ![Quick reply composer](screenshots/quick-reply.png) | ![Mobile](screenshots/mobile-index.png) |
 
 | Light board index | Menus |
 | --- | --- |
@@ -68,7 +68,7 @@ Every animation turns off automatically for visitors whose device asks for reduc
 ## Installation
 
 1. Download `aurum-phpbb-style-<version>.zip` from the [Releases](../../releases) page.
-2. Unzip it in your forum's root folder. The files land in `styles/aurum/`.
+2. Unzip it and upload the `aurum` folder to your forum's `styles/` folder.
 3. In the ACP go to **Customise → Styles → Install Styles**, find **Aurum** and click **Install**.
 4. Optional: set it as the default under **General → Board settings → Default style**.
 5. Purge the cache from the ACP front page.

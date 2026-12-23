@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.b2 — 2026-12-23
+
+- The zip now holds the `aurum` folder itself. Upload it to your forum's `styles/` folder.
+- Unused files removed.
+- The Ctrl + Enter hint in quick reply is translated.
+
 ## 1.5.b1 — 2026-12-19 (beta)
 
 Built and tested on phpBB 3.3.20.
