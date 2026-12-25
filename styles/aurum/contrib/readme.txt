@@ -1,4 +1,4 @@
-Aurum 1.5.b2
+Aurum 1.5.b3
 By Beyondchat Team. License: GPL-2.0 (license.txt).
 
 A dark gold style for phpBB 3.3, with a light blue scheme. Needs no other style.
@@ -9,9 +9,9 @@ Install
 2. ACP > Customise > Install Styles: install Aurum.
 3. ACP > General > Board settings: set Default style and Guest style to Aurum.
 
-Changes in 1.5.b2
+Changes in 1.5.b3
 -----------------
-- Repackaged for phpBB.com. Unused files removed.
+- The "Place inline" button stays hidden until the file is uploaded.
 
 Changing it
 -----------

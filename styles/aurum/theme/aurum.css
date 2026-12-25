@@ -893,6 +893,8 @@ a.au-badge:hover { filter: brightness(1.2); }
 
 /* 06 Buttons
    -------------------------------------------------------------------------- */
+/* no !important: phpBB's scripts reveal these with an inline display */
+.button.hidden, .button2.hidden { display: none; }
 .button,
 a.button1, input.button1, button.button1,
 a.button2, input.button2, button.button2,

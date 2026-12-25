@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.b3 — 2026-12-24
+
+- The "Place inline" button stays hidden until the file is uploaded.
+
 ## 1.5.b2 — 2026-12-23
 
 - The zip now holds the `aurum` folder itself. Upload it to your forum's `styles/` folder.
